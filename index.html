@@ -448,7 +448,7 @@ async function generateDisplayUid(supabaseUid){
   const rand = String(Math.floor(1000 + Math.random() * 9000));
   const candidate = "BANG_" + short + "_" + rand;
   try{
-   const check = await api("/rest/v1/profiles?display_uid=eq." + candidate + "&select=id", { auth: false });
+   const check = await api("/rest/v1/profiles?display_uid=eq." + candidate + "&select=id");
    if(!check || check.length === 0) return candidate;
   }catch(e){ return candidate; }
  }
@@ -457,11 +457,50 @@ async function generateDisplayUid(supabaseUid){
 
 function checkTableError(e){
  const m = (e.message || "").toLowerCase();
+ if(m.includes("permission denied")){
+  Toast.error("Chưa cấp quyền bảng. Hãy chạy SQL GRANT trong Supabase.");
+  return true;
+ }
  if(m.includes("could not find the table") || m.includes("schema cache")){
-  Toast.error("Chưa tạo bảng profiles/messages trong Supabase. Hãy chạy SQL trước.");
+  Toast.error("Chưa tạo bảng profiles/messages trong Supabase.");
   return true;
  }
  return false;
+}
+
+// Đồng bộ profile lên DB sau khi đăng nhập (đảm bảo display_uid có trên Supabase)
+async function syncProfileToDB(){
+ const sbUid = getMyUid();
+ const username = getMyName();
+ let displayUid = getMyDisplayUid();
+ if(!sbUid || !username) return;
+
+ try{
+  const prof = await api("/rest/v1/profiles?id=eq." + sbUid + "&select=*");
+  if(prof && prof[0]){
+   if(!prof[0].display_uid){
+    if(!displayUid) displayUid = await generateDisplayUid(sbUid);
+    setAuth({ display_uid: displayUid });
+    await api("/rest/v1/profiles?id=eq." + sbUid, {
+     method: "PATCH",
+     headers: { "Prefer": "return=minimal" },
+     body: JSON.stringify({ username, display_uid: displayUid })
+    });
+   }else if(!displayUid){
+    setAuth({ display_uid: prof[0].display_uid });
+   }
+  }else{
+   if(!displayUid) displayUid = await generateDisplayUid(sbUid);
+   setAuth({ display_uid: displayUid });
+   await api("/rest/v1/profiles", {
+    method: "POST",
+    headers: { "Prefer": "return=minimal" },
+    body: JSON.stringify({ id: sbUid, username, display_uid: displayUid })
+   });
+  }
+ }catch(e){
+  console.warn("syncProfileToDB:", e.message);
+ }
 }
 
 async function doRegister(){
@@ -514,7 +553,7 @@ async function doRegister(){
       body: JSON.stringify({ username, display_uid: displayUid })
      });
     }catch(e2){
-     if(checkTableError(e2)){ Loading.hide(); status.textContent = "LỖI: Chưa tạo bảng profiles trong Supabase."; return; }
+     if(checkTableError(e2)){ Loading.hide(); status.textContent = e2.message; return; }
     }
    }
   }
@@ -544,7 +583,7 @@ async function doRegister(){
   }
  }catch(e){
   Loading.hide();
-  if(checkTableError(e)){ status.textContent = "LỖI: Chưa tạo bảng profiles trong Supabase."; return; }
+  if(checkTableError(e)){ status.textContent = e.message; return; }
   const m = (e.message || "").toLowerCase();
   if(m.includes("rate limit") || m.includes("too many")){
    Toast.error("Quá nhiều yêu cầu. Tắt 'Confirm email' trong Supabase.");
@@ -634,6 +673,12 @@ function enterApp(){
  $("settingsUsername").textContent = username;
  $("settingsUid").textContent = displayUid;
 
+ syncProfileToDB().then(() => {
+  const uidNow = getMyDisplayUid() || "—";
+  $("myUid").textContent = uidNow;
+  $("settingsUid").textContent = uidNow;
+ });
+
  showHome();
 }
 
@@ -715,7 +760,10 @@ async function doSearch(){
    '</div>';
   }).join("");
  }catch(e){
-  if(checkTableError(e)){ box.innerHTML = '<p class="empty-msg">Chưa tạo bảng profiles trong Supabase.</p>'; return; }
+  if(checkTableError(e)){
+   box.innerHTML = '<p class="empty-msg">Lỗi quyền truy cập Supabase. Hãy chạy SQL GRANT.</p>';
+   return;
+  }
   Toast.error("Lỗi tìm kiếm: " + e.message);
   box.innerHTML = '<p class="empty-msg">Lỗi tìm kiếm: ' + escapeHtml(e.message) + '</p>';
  }
@@ -788,10 +836,19 @@ async function loadGroupMessages(){
    return;
   }
   const me = getMyUid();
+  const ids = [...new Set(res.map(m => m.sender_id).filter(Boolean))];
+  let nameMap = {};
+  if(ids.length){
+   try{
+    const profs = await api("/rest/v1/profiles?id=in.(" + ids.join(",") + ")&select=id,username");
+    profs.forEach(p => { nameMap[p.id] = p.username; });
+   }catch(e){}
+  }
   box.innerHTML = res.map(m => {
    const mine = m.sender_id === me;
+   const sname = nameMap[m.sender_id] || (m.sender_id ? m.sender_id.slice(0, 8) : "?");
    return '<div class="msg ' + (mine ? "mine" : "other") + '">' +
-    (mine ? "" : '<span class="sender">' + escapeHtml(m.sender_id.slice(0, 8)) + '...</span>') +
+    (mine ? "" : '<span class="sender">' + escapeHtml(sname) + '</span>') +
     escapeHtml(m.content) +
     '<span class="time">' + escapeHtml(timeShort(m.created_at)) + '</span>' +
    '</div>';
