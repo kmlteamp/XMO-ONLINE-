@@ -3,560 +3,830 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GỬI TELEGRAM</title>
+<title>MINI GAME TẶNG ACC VIP - NĂM MỚI 2026</title>
 <style>
 *{box-sizing:border-box}
 :root{
- --bg:#050b12;--panel:#0c1a25;--border:#1e3d52;
- --accent:#08b8ad;--mint:#69e8cb;--gold:#f5c451;--text:#ffffff;--muted:#9fc0cc;--danger:#d64545;
+ --bg:#060b14;--panel:#0d1b2a;--panel2:#112438;--border:#1f3d57;
+ --accent:#08b8ad;--mint:#69e8cb;--gold:#f5c451;--pink:#ff4d8d;--purple:#7b5cff;
+ --text:#ffffff;--muted:#9cb8c9;--danger:#e05555;--ok:#2ecc71;
 }
 html,body{height:100%}
 body{
  margin:0;background:var(--bg);color:var(--text);
  font-family:'Segoe UI',Arial,sans-serif;-webkit-font-smoothing:antialiased;
- display:flex;align-items:center;justify-content:center;padding:20px;
- background:
-  radial-gradient(circle at 20% 10%, rgba(8,184,173,.2), transparent 45%),
-  radial-gradient(circle at 85% 90%, rgba(245,196,81,.12), transparent 45%),
-  linear-gradient(135deg,#041018,#073c50);
 }
 .hidden{display:none!important}
-.card{
- width:100%;max-width:450px;background:rgba(12,26,37,.96);
- border:1px solid var(--border);border-radius:20px;padding:26px 22px;
- box-shadow:0 18px 50px rgba(0,0,0,.65);
-}
-.logo-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:18px}
-.logo-svg{
- width:76px;height:76px;border-radius:20px;
- background:linear-gradient(135deg,#073c50,#08b8ad);
- display:flex;align-items:center;justify-content:center;
- box-shadow:0 0 26px rgba(8,184,173,.5);
- border:2px solid rgba(105,232,203,.65);
-}
-.logo-svg svg{width:44px;height:44px}
-h1{
- margin:0;font-size:23px;font-weight:900;letter-spacing:1.2px;
- background:linear-gradient(90deg,#69e8cb,#ffffff,#f5c451);
- -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.sub{margin:0;color:var(--muted);font-size:13px;text-align:center}
 
-label{
- display:block;font-size:12px;font-weight:700;color:var(--muted);
- margin:12px 0 6px;letter-spacing:1px;
+/* ===== BUTTONS ===== */
+button{
+ cursor:pointer;font-weight:800;border:0;border-radius:12px;
+ padding:12px 16px;font-size:14px;letter-spacing:.3px;color:#fff;
+ background:linear-gradient(135deg,#08b8ad 0%,#058596 100%);
+ box-shadow:0 4px 16px rgba(8,184,173,.28);
+ transition:transform .15s ease, filter .2s ease, box-shadow .2s ease;
 }
+button:hover{filter:brightness(1.08);box-shadow:0 6px 22px rgba(105,232,203,.35)}
+button:active{transform:scale(.97)}
+button.primary-btn{width:100%;padding:14px;font-size:15px;text-transform:uppercase}
+button.gold-btn{
+ background:linear-gradient(135deg,#f5c451,#d49b22);color:#061720;
+ box-shadow:0 4px 16px rgba(245,196,81,.35);width:100%;
+}
+button.pink-btn{
+ background:linear-gradient(135deg,#ff4d8d,#c92e6c);
+ box-shadow:0 4px 16px rgba(255,77,141,.32);width:100%;
+}
+button.ghost-btn{
+ background:rgba(255,255,255,.06);border:1px solid var(--border);
+ box-shadow:none;width:100%;
+}
+button.ghost-btn:hover{background:rgba(255,255,255,.12)}
+button.danger-btn{
+ background:linear-gradient(135deg,#e05555,#b03030);width:100%;
+}
+button:disabled{opacity:.55;cursor:not-allowed}
+
 input,textarea,select{
- width:100%;padding:13px 14px;
- background:#050b12;color:#fff;
- border:1px solid var(--border);border-radius:12px;
- font-family:inherit;font-size:14px;outline:none;
+ width:100%;padding:13px 14px;margin:6px 0;
+ background:#050b12;color:#fff;border:1px solid var(--border);
+ border-radius:11px;font-family:inherit;font-size:14px;outline:none;
  transition:border-color .2s, box-shadow .2s;
 }
 input:focus,textarea:focus,select:focus{
- border-color:var(--mint);
- box-shadow:0 0 0 3px rgba(105,232,203,.12);
+ border-color:var(--mint);box-shadow:0 0 0 3px rgba(105,232,203,.12);
 }
-textarea{min-height:95px;resize:vertical}
+textarea{min-height:92px;resize:vertical}
 
-button{
- width:100%;padding:14px;margin-top:12px;border:0;border-radius:12px;
- font-weight:900;font-size:14px;letter-spacing:.5px;
- text-transform:uppercase;cursor:pointer;color:#fff;
- background:linear-gradient(135deg,#08b8ad 0%,#058596 100%);
- box-shadow:0 4px 16px rgba(8,184,173,.35);
- transition:transform .15s ease, filter .2s ease;
+/* ===== LOGO ===== */
+.logo-wrap{display:flex;flex-direction:column;align-items:center;gap:9px}
+.logo-svg{
+ width:78px;height:78px;border-radius:22px;
+ background:linear-gradient(135deg,#0c3d63,#08b8ad 60%,#f5c451);
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 0 28px rgba(8,184,173,.5), inset 0 0 14px rgba(255,255,255,.12);
+ border:2px solid rgba(105,232,203,.7);
 }
-button:hover{filter:brightness(1.08)}
-button:active{transform:scale(.97)}
-button:disabled{opacity:.6;cursor:not-allowed}
-button.gold-btn{background:linear-gradient(135deg,#f5c451,#d49b22);color:#061720;box-shadow:0 4px 14px rgba(245,196,81,.3)}
-button.ghost-btn{background:rgba(255,255,255,.06);border:1px solid var(--border);box-shadow:none;color:#fff}
-button.ghost-btn:hover{background:rgba(255,255,255,.12)}
-button.danger-btn{background:linear-gradient(135deg,#e05555 0%,#b03030 100%)}
-
-.status{
- margin-top:14px;padding:12px;border-radius:12px;
- background:#050b12;border:1px solid var(--border);
- font-size:13px;line-height:1.5;text-align:center;
- color:var(--mint);min-height:52px;word-break:break-word;
- white-space:pre-line;
+.logo-svg svg{width:46px;height:46px}
+.brand-title{
+ margin:0;font-size:23px;font-weight:900;letter-spacing:1.2px;text-align:center;
+ background:linear-gradient(90deg,#69e8cb,#ffffff,#f5c451);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.status.error{color:#ff8f8f;border-color:#5a2626}
-.status.success{color:#69e8cb;border-color:var(--mint)}
+.brand-sub{margin:0;color:var(--muted);font-size:12.5px;text-align:center;letter-spacing:.4px}
 
-.key-title{text-align:center;font-size:17px;font-weight:900;color:var(--gold);margin:0 0 12px;letter-spacing:1px}
-.key-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
-.key-actions button{margin-top:0;padding:12px 6px;font-size:11px;min-height:46px}
+/* ===== AUTH ===== */
+#authScreen{
+ min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+ background:
+  radial-gradient(circle at 15% 12%, rgba(8,184,173,.22), transparent 45%),
+  radial-gradient(circle at 88% 88%, rgba(245,196,81,.16), transparent 45%),
+  radial-gradient(circle at 50% 50%, rgba(255,77,141,.08), transparent 60%),
+  linear-gradient(135deg,#041018,#072c44);
+}
+.auth-box{
+ width:100%;max-width:420px;background:rgba(13,27,42,.96);
+ border:1px solid var(--border);border-radius:20px;padding:26px 22px;
+ box-shadow:0 20px 55px rgba(0,0,0,.7);
+}
+.auth-box .logo-wrap{margin-bottom:18px}
+.tab-row{
+ display:flex;gap:8px;margin-bottom:16px;background:#050b12;
+ padding:5px;border-radius:12px;border:1px solid var(--border);
+}
+.tab-btn{
+ flex:1;background:transparent;color:var(--muted);box-shadow:none;
+ padding:11px;border-radius:9px;font-size:13px;
+}
+.tab-btn:hover{filter:none;box-shadow:none;background:rgba(255,255,255,.04)}
+.tab-btn.active{
+ background:linear-gradient(135deg,#08b8ad,#058596);color:#fff;
+ box-shadow:0 3px 12px rgba(8,184,173,.35);
+}
+.status-msg{
+ font-size:13px;margin-top:11px;color:var(--mint);
+ white-space:pre-line;text-align:center;line-height:1.45;
+}
+
+/* ===== APP ===== */
+#appScreen{display:flex;flex-direction:column;min-height:100vh}
+.app-header{
+ display:flex;align-items:center;gap:12px;padding:13px 16px;
+ background:linear-gradient(135deg,#073c50,#087e83,#0a5b70);
+ border-bottom:1px solid var(--border);box-shadow:0 4px 18px rgba(0,0,0,.5);
+ position:sticky;top:0;z-index:6;
+}
+.header-logo{
+ width:44px;height:44px;border-radius:13px;flex-shrink:0;
+ background:linear-gradient(135deg,#073c50,#08b8ad);
+ display:flex;align-items:center;justify-content:center;
+ border:1.5px solid rgba(105,232,203,.6);
+ box-shadow:0 0 14px rgba(8,184,173,.4);
+}
+.header-logo svg{width:26px;height:26px}
+.header-info{flex:1;min-width:0}
+.header-name{font-weight:900;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-uid{font-size:11px;color:var(--mint);font-family:monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.app-body{flex:1;padding:14px;overflow-y:auto;padding-bottom:86px}
+
+/* ===== WELCOME / NOTICE ===== */
+.notice-banner{
+ background:linear-gradient(135deg,rgba(245,196,81,.16),rgba(8,184,173,.14));
+ border:1px solid rgba(245,196,81,.45);
+ border-radius:16px;padding:14px 16px;margin-bottom:14px;
+ text-align:center;line-height:1.5;font-size:13.5px;
+}
+.notice-banner b{color:var(--gold)}
+.notice-banner .big{font-size:15px;font-weight:900;color:var(--mint);display:block;margin-bottom:4px}
+
+/* ===== FEED ===== */
+.post-card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:16px;padding:14px;margin-bottom:12px;
+}
+.post-head{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.post-avatar{
+ width:38px;height:38px;border-radius:50%;flex-shrink:0;
+ background:linear-gradient(135deg,#08b8ad,#7b5cff);
+ display:flex;align-items:center;justify-content:center;
+ font-weight:900;font-size:15px;border:2px solid rgba(105,232,203,.5);
+}
+.post-name{font-weight:800;font-size:14px}
+.post-time{font-size:11px;color:var(--muted)}
+.post-content{font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.post-wish{
+ margin-top:9px;padding:10px 12px;border-radius:11px;
+ background:rgba(105,232,203,.08);border:1px dashed rgba(105,232,203,.45);
+ font-size:12.5px;color:var(--mint);
+}
+
+/* ===== RULES ===== */
+.rule-card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:16px;padding:16px;margin-bottom:13px;
+}
+.rule-step{
+ display:inline-block;background:linear-gradient(135deg,#f5c451,#d49b22);
+ color:#061720;font-weight:900;font-size:11px;
+ padding:4px 10px;border-radius:20px;margin-bottom:8px;
+}
+.rule-title{font-size:15px;font-weight:900;margin:0 0 8px}
+.rule-desc{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 12px}
+.token-status{
+ margin-top:10px;font-size:12.5px;text-align:center;
+ color:var(--mint);white-space:pre-line;line-height:1.45;
+}
 .code-pill{
  display:inline-block;background:#0e2534;border:1px solid var(--mint);
- color:#fff;font-family:monospace;font-weight:800;font-size:14px;
- padding:5px 12px;border-radius:8px;margin:5px 0;letter-spacing:1px;
+ color:#fff;font-family:monospace;font-weight:900;font-size:13.5px;
+ padding:6px 12px;border-radius:9px;margin:5px 0;letter-spacing:.6px;
+ word-break:break-all;
 }
-.key-status a{
- display:inline-block;margin:8px 4px 0;padding:10px 14px;
- background:linear-gradient(135deg,#f5c451,#d49b22);color:#061720;
- border-radius:9px;text-decoration:none;font-weight:900;font-size:12px;
+.reward-box{
+ background:linear-gradient(135deg,rgba(255,77,141,.16),rgba(123,92,255,.16));
+ border:1px solid rgba(255,77,141,.4);
+ border-radius:14px;padding:14px;text-align:center;margin-top:6px;
+}
+.reward-box .reward-title{font-size:14px;font-weight:900;color:var(--pink);margin-bottom:6px}
+.reward-box .reward-code{
+ font-family:monospace;font-size:15px;font-weight:900;color:#fff;
+ background:#050b12;border:1px dashed var(--pink);border-radius:10px;
+ padding:10px;word-break:break-all;margin-bottom:8px;
 }
 
-.auto-row{
- display:flex;align-items:center;gap:10px;margin-top:12px;
- background:#050b12;border:1px solid var(--border);
- border-radius:12px;padding:10px 12px;
+/* ===== BOTTOM NAV ===== */
+.bottom-nav{
+ position:fixed;bottom:0;left:0;right:0;display:flex;
+ background:rgba(6,11,20,.97);border-top:1px solid var(--border);
+ z-index:8;backdrop-filter:blur(8px);
 }
-.auto-row input[type="checkbox"]{width:18px;height:18px;margin:0;accent-color:var(--mint);flex-shrink:0}
-.auto-row label{margin:0;font-size:12.5px;color:#fff;font-weight:700;letter-spacing:.3px}
-.auto-row input[type="number"]{width:80px;margin:0;padding:8px;text-align:center}
+.bottom-nav button{
+ flex:1;background:transparent;color:var(--muted);
+ padding:13px 4px;font-size:12px;border-radius:0;box-shadow:none;
+ letter-spacing:.2px;border-top:3px solid transparent;
+}
+.bottom-nav button:hover{filter:none;box-shadow:none;background:rgba(255,255,255,.03)}
+.bottom-nav button.active{
+ color:var(--mint);border-top-color:var(--mint);
+ background:linear-gradient(to bottom,rgba(105,232,203,.1),transparent);
+}
 
-.log-box{
- margin-top:10px;max-height:130px;overflow-y:auto;
- background:#050b12;border:1px solid var(--border);
- border-radius:12px;padding:10px;
- font-size:12px;line-height:1.45;color:var(--muted);
- white-space:pre-line;word-break:break-word;
+/* ===== TOAST / CONFIRM / LOADING ===== */
+#toastContainer{
+ position:fixed;top:16px;left:50%;transform:translateX(-50%);
+ z-index:100;display:flex;flex-direction:column;gap:8px;
+ width:calc(100% - 32px);max-width:410px;pointer-events:none;
 }
-.log-box b{color:var(--mint)}
+.toast{
+ background:var(--panel);border:1px solid var(--border);
+ border-left:5px solid var(--accent);border-radius:12px;
+ padding:13px 16px;color:#fff;font-size:13.5px;line-height:1.4;
+ font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.6);
+ animation:toastIn .25s ease;pointer-events:auto;
+}
+.toast.success{border-left-color:var(--ok)}
+.toast.error{border-left-color:var(--danger)}
+.toast.warn{border-left-color:var(--gold)}
+.toast.info{border-left-color:var(--accent)}
+.toast.hide{animation:toastOut .25s ease forwards}
+@keyframes toastIn{from{opacity:0;transform:translateY(-14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes toastOut{to{opacity:0;transform:translateY(-14px) scale(.97)}}
+
+#loadingOverlay{
+ position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;
+ align-items:center;justify-content:center;z-index:120;
+}
+#loadingOverlay.show{display:flex}
+.loading-box{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:16px;padding:24px 30px;text-align:center;min-width:210px;
+}
+.spinner{
+ width:40px;height:40px;border:4px solid rgba(105,232,203,.2);
+ border-top-color:var(--mint);border-radius:50%;
+ margin:0 auto 14px;animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-box .ltext{font-size:13px;color:var(--muted);font-weight:700}
 </style>
 </head>
 <body>
 
-<!-- ================= KEY SCREEN ================= -->
-<div id="keyScreen" class="card">
- <div class="logo-wrap">
-  <div class="logo-svg">
-   <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M54 32L28 12V23C14 25 8 34 8 44C13 38 20 36 28 36V52L54 32Z" stroke="#69E8CB" stroke-width="4" stroke-linejoin="round" fill="none"/>
-    <circle cx="46" cy="32" r="3" fill="#FFFFFF"/>
-   </svg>
-  </div>
-  <h1>GỬI TELEGRAM</h1>
-  <p class="sub">Kích hoạt Key để sử dụng công cụ</p>
+<div id="toastContainer"></div>
+
+<div id="loadingOverlay">
+ <div class="loading-box">
+  <div class="spinner"></div>
+  <div class="ltext" id="loadingText">Đang xử lý...</div>
  </div>
-
- <h2 class="key-title">NHẬP KEY TRUY CẬP</h2>
- <input id="keyInput" placeholder="Dán KEY tại đây (VD: XMO-XXXXXX-XXXX)">
-
- <div class="key-actions">
-  <button class="gold-btn" onclick="getKeyFree()">GET KEY (FREE)</button>
-  <button class="ghost-btn" onclick="pasteKey()">DÁN KEY</button>
-  <button onclick="confirmKey()">XÁC NHẬN</button>
- </div>
-
- <div id="keyStatus" class="status">Bấm GET KEY (FREE) để tạo lệnh /getkey và nhận KEY từ Bot Telegram</div>
 </div>
 
-<!-- ================= MAIN SCREEN ================= -->
-<div id="mainScreen" class="card hidden">
- <div class="logo-wrap">
-  <div class="logo-svg">
+<!-- ================= AUTH ================= -->
+<div id="authScreen">
+ <div class="auth-box">
+  <div class="logo-wrap">
+   <div class="logo-svg">
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+     <path d="M32 6L38 24L56 24L42 36L48 54L32 43L16 54L22 36L8 24L26 24L32 6Z" fill="#F5C451" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+     <circle cx="32" cy="33" r="5" fill="#061720"/>
+    </svg>
+   </div>
+   <h1 class="brand-title">MINI GAME TẶNG ACC VIP</h1>
+   <p class="brand-sub">CHÚC MỪNG NĂM MỚI 2026</p>
+  </div>
+
+  <div class="tab-row">
+   <button id="tabLogin" class="tab-btn active" onclick="switchAuthTab('login')">ĐĂNG NHẬP</button>
+   <button id="tabRegister" class="tab-btn" onclick="switchAuthTab('register')">TẠO TÀI KHOẢN</button>
+  </div>
+
+  <div id="loginForm">
+   <input id="loginUser" placeholder="Tên tài khoản" autocomplete="username">
+   <input id="loginPass" type="password" placeholder="Mật khẩu" autocomplete="current-password">
+   <button class="primary-btn" onclick="doLogin()">ĐĂNG NHẬP</button>
+   <p id="loginStatus" class="status-msg"></p>
+  </div>
+
+  <div id="registerForm" class="hidden">
+   <input id="regUser" placeholder="Tên tài khoản (3-20 ký tự, a-z 0-9 _)" autocomplete="username">
+   <input id="regPass" type="password" placeholder="Mật khẩu (tối thiểu 6 ký tự)" autocomplete="new-password">
+   <button class="primary-btn" onclick="doRegister()">TẠO TÀI KHOẢN</button>
+   <p id="regStatus" class="status-msg"></p>
+  </div>
+ </div>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="appScreen" class="hidden">
+ <header class="app-header">
+  <div class="header-logo">
    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M54 32L28 12V23C14 25 8 34 8 44C13 38 20 36 28 36V52L54 32Z" stroke="#69E8CB" stroke-width="4" stroke-linejoin="round" fill="none"/>
-    <circle cx="46" cy="32" r="3" fill="#FFFFFF"/>
+    <path d="M32 6L38 24L56 24L42 36L48 54L32 43L16 54L22 36L8 24L26 24L32 6Z" fill="#F5C451"/>
    </svg>
   </div>
-  <h1>GỬI TELEGRAM</h1>
-  <p class="sub">Nhập ID / Username / Link nhóm để gửi tin nhắn</p>
- </div>
+  <div class="header-info">
+   <div class="header-name" id="myName">...</div>
+   <div class="header-uid" id="myUid">...</div>
+  </div>
+ </header>
 
- <label>ID / USERNAME / LINK NHÓM TELEGRAM</label>
- <input id="tgTarget" placeholder="VD: 8824294040, @username, https://t.me/tennhom" autocomplete="off">
+ <main class="app-body">
 
- <label>NỘI DUNG TIN NHẮN</label>
- <textarea id="tgMessage" placeholder="Nhập nội dung cần gửi..."></textarea>
+  <!-- ===== TAB 1: TRANG CHỦ ===== -->
+  <section id="homeTab">
+   <div class="notice-banner">
+    <span class="big">🎉 CHÚC MỪNG NĂM MỚI 2026 🎉</span>
+    Chào <b id="welcomeName">bạn</b>! Hãy xem <b>lời chúc</b> của mọi người và gửi lời chúc của bạn ở mục <b>ĐĂNG</b>.
+   </div>
 
- <div class="auto-row">
-  <input type="checkbox" id="autoSend" onchange="toggleAuto()">
-  <label for="autoSend">AUTO GỬI LẶP LẠI</label>
-  <input type="number" id="autoInterval" value="5" min="1" max="3600" title="Giây">
-  <span style="font-size:12px;color:var(--muted)">giây</span>
- </div>
+   <div id="feedList"></div>
+  </section>
 
- <button id="sendBtn" onclick="sendTelegram()">GỬI</button>
- <button class="ghost-btn" onclick="resetKey()">ĐỔI KEY / ĐĂNG XUẤT</button>
+  <!-- ===== TAB 2: ĐĂNG ===== -->
+  <section id="postTab" class="hidden">
+   <div class="notice-banner" style="border-color:rgba(8,184,173,.45)">
+    <span class="big">📝 ĐĂNG LỜI CHÚC</span>
+    Nhập tên và nội dung lời chúc năm mới của bạn
+   </div>
 
- <div id="status" class="status">Nhập thông tin rồi bấm GỬI</div>
- <div id="logBox" class="log-box hidden"></div>
+   <input id="postName" placeholder="Tên của bạn" autocomplete="off">
+   <textarea id="postContent" placeholder="Nhập lời chúc năm mới..."></textarea>
+   <button class="primary-btn" onclick="submitPost()">ĐĂNG BÀI</button>
+   <p id="postStatus" class="status-msg"></p>
+  </section>
+
+  <!-- ===== TAB 3: THỂ LỆ ===== -->
+  <section id="ruleTab" class="hidden">
+   <div class="notice-banner">
+    <span class="big">🏆 THỂ LỆ CUỘC THI</span>
+    Hoàn thành <b>3 bước</b> để nhận <b>ACC VIP</b> miễn phí
+   </div>
+
+   <!-- BƯỚC 1 -->
+   <div class="rule-card">
+    <span class="rule-step">BƯỚC 1</span>
+    <h3 class="rule-title">ĐĂNG KÝ KÊNH YOUTUBE ADMIN</h3>
+    <p class="rule-desc">
+     Bấm nút bên dưới để mở kênh YouTube admin và nhấn <b>ĐĂNG KÝ</b> (Subscribe).
+    </p>
+    <button class="gold-btn" onclick="openYoutube()">ẤN VÀO ĐÂY ĐẾN YOUTUBE</button>
+   </div>
+
+   <!-- BƯỚC 2 -->
+   <div class="rule-card">
+    <span class="rule-step">BƯỚC 2</span>
+    <h3 class="rule-title">THAM GIA NHÓM TELEGRAM ĐỂ NHẬN TOKEN</h3>
+    <p class="rule-desc">
+     Vào nhóm Telegram, gửi lệnh <code>/gettoken</code> để bot gửi <b>TOKEN</b> tham gia mini game.
+    </p>
+    <button class="pink-btn" onclick="openTelegramGroup()">THAM GIA NHÓM TELEGRAM</button>
+    <div id="tokenBox" class="token-status hidden" style="margin-top:10px"></div>
+   </div>
+
+   <!-- BƯỚC 3 -->
+   <div class="rule-card">
+    <span class="rule-step">BƯỚC 3</span>
+    <h3 class="rule-title">NHẬP TOKEN ĐỂ THAM GIA</h3>
+    <p class="rule-desc">
+     Dán TOKEN do bot gửi vào ô bên dưới và bấm <b>LƯU TOKEN</b>. Không có TOKEN sẽ không được tham gia mini game.
+    </p>
+    <input id="tokenInput" placeholder="Dán TOKEN tại đây (BANG_XXXX_MINIGAME_2026_XXX_XXXX)" autocomplete="off">
+    <button class="primary-btn" onclick="saveToken()">LƯU TOKEN</button>
+    <p id="tokenStatus" class="status-msg"></p>
+
+    <div id="rewardBox" class="reward-box hidden">
+     <div class="reward-title">🎁 PHẦN THƯỞNG ACC VIP CỦA BẠN</div>
+     <div class="reward-code" id="rewardCode">—</div>
+     <button class="gold-btn" onclick="copyReward()">SAO CHÉP ACC VIP</button>
+    </div>
+   </div>
+  </section>
+
+ </main>
+
+ <!-- ===== BOTTOM NAV 3 MỤC ===== -->
+ <nav class="bottom-nav">
+  <button id="navHome" class="active" onclick="showTab('home')">TRANG CHỦ</button>
+  <button id="navPost" onclick="showTab('post')">ĐĂNG</button>
+  <button id="navRule" onclick="showTab('rule')">THỂ LỆ CUỘC THI</button>
+ </nav>
 </div>
 
 <script>
-const TG_BOT_TOKEN = "9107453221:AAGpH4FrA3AAT1nnz51l7X14qWhJ4Mmrhgc";
-const TG_BOT_USERNAME = "Bangxcabeta7mau1_bot";
+const SUPABASE_URL = "https://nmqfudtszdtmhvcxweyr.supabase.co";
+const SUPABASE_KEY = "sb_publishable_AVIQ480-ONei5kZFEw03IA_4t3I0ud7";
+const TG_BOT_TOKEN = "8620943767:AAFF7R011s5GXwkkJXQzeLOG-ulNHM7sbEo";
 const TG_ADMIN_CHAT_ID = 8824294040;
+const TG_GROUP_LINK = "https://t.me/+-TF3D1z_VqwyNmVl";
+const YOUTUBE_LINK = "https://www.youtube.com/@banghackgame";
 const TG_API = "https://api.telegram.org/bot" + TG_BOT_TOKEN;
+const EMAIL_DOMAIN = "gmail.com";
 
-let tgOffset = 0;
-let keyPollTimer = null;
-let autoTimer = null;
+let currentUser = null;
 
+/* ================== THÔNG BÁO RIÊNG ================== */
+const Toast = {
+ container:null,
+ init(){ this.container = document.getElementById("toastContainer"); },
+ show(message, type="info", duration=3500){
+  if(!this.container) this.init();
+  const el = document.createElement("div");
+  el.className = "toast " + type;
+  el.textContent = message;
+  this.container.appendChild(el);
+  setTimeout(() => { el.classList.add("hide"); setTimeout(() => el.remove(), 250); }, duration);
+ },
+ success(m,d){ this.show(m,"success",d); },
+ error(m,d){ this.show(m,"error",d||4500); },
+ warn(m,d){ this.show(m,"warn",d||4000); },
+ info(m,d){ this.show(m,"info",d); }
+};
+
+const Loading = {
+ el:null, text:null,
+ init(){ this.el = document.getElementById("loadingOverlay"); this.text = document.getElementById("loadingText"); },
+ show(msg="Đang xử lý..."){ if(!this.el) this.init(); this.text.textContent = msg; this.el.classList.add("show"); },
+ hide(){ if(!this.el) this.init(); this.el.classList.remove("show"); }
+};
+
+/* ================== HELPERS ================== */
 function $(id){ return document.getElementById(id); }
-
-function setStatus(id, msg, type){
- const el = $(id);
- if(!el) return;
- el.textContent = msg;
- el.className = "status" + (type ? " " + type : "");
-}
-
 function escapeHtml(s){
- return String(s ?? "")
-  .replace(/&/g,"&amp;")
-  .replace(/</g,"&lt;")
-  .replace(/>/g,"&gt;");
+ return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function emailFromUsername(u){ return u.trim().toLowerCase() + "@" + EMAIL_DOMAIN; }
+function timeShort(iso){
+ try{
+  const d = new Date(iso);
+  return d.toLocaleString("vi-VN",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"});
+ }catch(e){ return ""; }
 }
 
-function addLog(msg){
- const box = $("logBox");
- box.classList.remove("hidden");
- const line = "[" + new Date().toLocaleTimeString("vi-VN") + "] " + msg;
- box.textContent = line + "\n" + box.textContent;
-}
-
-/* ================== TELEGRAM ================== */
-async function tgApi(method, payload){
- const res = await fetch(TG_API + "/" + method, {
-  method: "POST",
-  headers: {"Content-Type": "application/json"},
-  body: JSON.stringify(payload)
- });
+/* ================== SUPABASE ================== */
+async function api(path, options={}){
+ const headers = {
+  "apikey": SUPABASE_KEY,
+  "Authorization": "Bearer " + (options.auth === false ? SUPABASE_KEY : (getToken() || SUPABASE_KEY)),
+  "Content-Type": "application/json",
+  ...(options.headers || {})
+ };
+ const res = await fetch(SUPABASE_URL + path, { ...options, headers });
  const data = await res.json().catch(() => ({}));
- if(!data.ok) throw new Error(data.description || "Lỗi Telegram API");
+ if(!res.ok){
+  throw new Error(data.msg || data.error_description || data.message || "Lỗi máy chủ");
+ }
  return data;
 }
 
-/* ================== KEY ================== */
-function getSavedKeys(){
- try{ return JSON.parse(localStorage.getItem("xmo_valid_keys") || "[]"); }
+function getToken(){ return localStorage.getItem("mg_access_token"); }
+function getMyUid(){ return localStorage.getItem("mg_uid"); }
+function getMyName(){ return localStorage.getItem("mg_username"); }
+function setAuth(data){
+ if(data.access_token) localStorage.setItem("mg_access_token", data.access_token);
+ if(data.username) localStorage.setItem("mg_username", data.username);
+ if(data.uid) localStorage.setItem("mg_uid", data.uid);
+}
+function clearAuth(){
+ ["mg_access_token","mg_username","mg_uid"].forEach(k => localStorage.removeItem(k));
+}
+
+/* ================== TELEGRAM ================== */
+async function tgSend(chatId, text){
+ const r = await fetch(TG_API + "/sendMessage", {
+  method: "POST",
+  headers: {"Content-Type": "application/json"},
+  body: JSON.stringify({ chat_id: chatId, text, parse_mode: "HTML", disable_web_page_preview: true })
+ });
+ const j = await r.json().catch(() => ({}));
+ if(!j.ok) throw new Error("Telegram: " + (j.description || "lỗi gửi"));
+ return j;
+}
+
+/* ================== AUTH UI ================== */
+function switchAuthTab(tab){
+ $("tabLogin").classList.toggle("active", tab === "login");
+ $("tabRegister").classList.toggle("active", tab === "register");
+ $("loginForm").classList.toggle("hidden", tab !== "login");
+ $("registerForm").classList.toggle("hidden", tab !== "register");
+ $("loginStatus").textContent = "";
+ $("regStatus").textContent = "";
+}
+
+async function doRegister(){
+ const username = $("regUser").value.trim().toLowerCase();
+ const password = $("regPass").value;
+ const status = $("regStatus");
+
+ if(!/^[a-z0-9_]{3,20}$/.test(username) || password.length < 6){
+  Toast.warn("Tên 3-20 ký tự (a-z, 0-9, _). Mật khẩu tối thiểu 6 ký tự.");
+  status.textContent = "Tên 3-20 ký tự (a-z, 0-9, _). Mật khẩu tối thiểu 6 ký tự.";
+  return;
+ }
+ status.textContent = "ĐANG TẠO TÀI KHOẢN...";
+ Loading.show("Đang tạo tài khoản...");
+
+ try{
+  const email = emailFromUsername(username);
+  const auth = await api("/auth/v1/signup", {
+   method: "POST", auth: false,
+   body: JSON.stringify({ email, password })
+  });
+  if(!auth.user) throw new Error("Không tạo được tài khoản.");
+
+  let token = auth.session ? auth.session.access_token : null;
+  if(!token){
+   try{
+    const loginRes = await api("/auth/v1/token?grant_type=password", {
+     method: "POST", auth: false,
+     body: JSON.stringify({ email, password })
+    });
+    token = loginRes.access_token;
+   }catch(e){}
+  }
+
+  setAuth({
+   access_token: token || "",
+   username,
+   uid: auth.user.id
+  });
+
+  Loading.hide();
+
+  if(token){
+   Toast.success("Tạo tài khoản thành công!");
+   status.textContent = "ĐĂNG KÝ THÀNH CÔNG!";
+   setTimeout(enterApp, 500);
+  }else{
+   Toast.warn("Tài khoản đã tạo nhưng chưa đăng nhập được.");
+   status.textContent = "Tắt 'Confirm email' trong Supabase rồi đăng nhập lại.";
+  }
+ }catch(e){
+  Loading.hide();
+  const m = (e.message || "").toLowerCase();
+  if(m.includes("already") || m.includes("duplicate") || m.includes("unique") || m.includes("exists")){
+   Toast.error("Tên tài khoản đã tồn tại! Không được trùng tên.");
+   status.textContent = "TÊN TÀI KHOẢN ĐÃ TỒN TẠI! Hãy chọn tên khác.";
+  }else if(m.includes("rate limit") || m.includes("too many")){
+   Toast.error("Quá nhiều yêu cầu. Thử lại sau.");
+   status.textContent = "Quá nhiều yêu cầu.";
+  }else{
+   Toast.error("Tạo tài khoản thất bại: " + e.message);
+   status.textContent = "THẤT BẠI: " + e.message;
+  }
+ }
+}
+
+async function doLogin(){
+ const username = $("loginUser").value.trim().toLowerCase();
+ const password = $("loginPass").value;
+ const status = $("loginStatus");
+
+ if(!/^[a-z0-9_]{3,20}$/.test(username)){
+  Toast.warn("Tên đăng nhập không hợp lệ.");
+  status.textContent = "Tên đăng nhập không hợp lệ.";
+  return;
+ }
+ status.textContent = "ĐANG ĐĂNG NHẬP...";
+ Loading.show("Đang đăng nhập...");
+
+ try{
+  const email = emailFromUsername(username);
+  const res = await api("/auth/v1/token?grant_type=password", {
+   method: "POST", auth: false,
+   body: JSON.stringify({ email, password })
+  });
+
+  setAuth({
+   access_token: res.access_token,
+   username,
+   uid: res.user.id
+  });
+
+  Loading.hide();
+  Toast.success("Đăng nhập thành công!");
+  status.textContent = "ĐĂNG NHẬP THÀNH CÔNG";
+  setTimeout(enterApp, 400);
+ }catch(e){
+  Loading.hide();
+  Toast.error("Sai tên đăng nhập hoặc mật khẩu.");
+  status.textContent = "SAI TÊN ĐĂNG NHẬP HOẶC MẬT KHẨU";
+ }
+}
+
+function enterApp(){
+ $("authScreen").classList.add("hidden");
+ $("appScreen").classList.remove("hidden");
+
+ const uname = getMyName() || "?";
+ $("myName").textContent = uname;
+ $("myUid").textContent = "ID: " + (getMyUid() || "—");
+ $("welcomeName").textContent = uname;
+ $("postName").value = uname;
+
+ loadSavedToken();
+ showTab("home");
+ loadPosts();
+}
+
+/* ================== TABS ================== */
+function showTab(tab){
+ ["home","post","rule"].forEach(t => {
+  const sec = $(t + "Tab");
+  const nav = $("nav" + t.charAt(0).toUpperCase() + t.slice(1));
+  if(sec) sec.classList.toggle("hidden", t !== tab);
+  if(nav) nav.classList.toggle("active", t === tab);
+ });
+ if(tab === "home") loadPosts();
+ if(tab === "rule") loadSavedToken();
+}
+
+/* ================== LỜI CHÚC / FEED ================== */
+function getLocalPosts(){
+ try{ return JSON.parse(localStorage.getItem("mg_posts") || "[]"); }
  catch(e){ return []; }
 }
-function saveValidKey(k){
- const arr = getSavedKeys();
- if(!arr.includes(k)){
-  arr.push(k);
-  localStorage.setItem("xmo_valid_keys", JSON.stringify(arr));
+function saveLocalPosts(arr){
+ localStorage.setItem("mg_posts", JSON.stringify(arr));
+}
+
+async function loadPosts(){
+ const box = $("feedList");
+ let posts = getLocalPosts();
+
+ // Thử lấy từ Supabase nếu có bảng wishes
+ try{
+  const remote = await api("/rest/v1/wishes?select=*&order=created_at.desc&limit=50", { auth: false });
+  if(Array.isArray(remote) && remote.length > 0){
+   const merged = [...remote.map(r => ({
+    name: r.username || r.name || "Ẩn danh",
+    content: r.content || r.message || "",
+    created_at: r.created_at || new Date().toISOString()
+   })), ...posts];
+   posts = merged;
+  }
+ }catch(e){}
+
+ // Nếu chưa có gì, hiển thị lời chúc mặc định
+ if(!posts || posts.length === 0){
+  posts = [
+   { name: "ADMIN", content: "Chúc mừng năm mới 2026! Chúc mọi người nhiều sức khỏe, may mắn và thành công!", created_at: new Date().toISOString() },
+   { name: "BANG HACK GAME", content: "Năm mới vui vẻ, nhận nhiều ACC VIP nhé cả nhà!", created_at: new Date().toISOString() }
+  ];
  }
-}
-function isKeyValid(raw){
- const k = String(raw || "").trim().toUpperCase();
- if(!k) return false;
- const saved = getSavedKeys().map(x => String(x).toUpperCase());
- if(saved.includes(k)) return true;
- if(k === "XMO-VIP-2026" || k === "XMO-FREE-KEY") return true;
- return /^XMO-[A-Z0-9]{4,10}-[A-Z0-9]{4}$/.test(k);
+
+ if(posts.length === 0){
+  box.innerHTML = '<p class="status-msg">Chưa có lời chúc nào. Hãy là người đầu tiên!</p>';
+  return;
+ }
+
+ box.innerHTML = posts.map(p => {
+  const ch = String(p.name || "?").charAt(0).toUpperCase();
+  return '<div class="post-card">' +
+   '<div class="post-head">' +
+    '<div class="post-avatar">' + escapeHtml(ch) + '</div>' +
+    '<div>' +
+     '<div class="post-name">' + escapeHtml(p.name || "Ẩn danh") + '</div>' +
+     '<div class="post-time">' + escapeHtml(timeShort(p.created_at)) + '</div>' +
+    '</div>' +
+   '</div>' +
+   '<div class="post-content">' + escapeHtml(p.content || "") + '</div>' +
+  '</div>';
+ }).join("");
 }
 
-async function getKeyFree(){
- stopKeyPolling();
- const reqCode = "XMO" + Math.random().toString(36).slice(2, 8).toUpperCase();
- const cmd = "/getkey " + reqCode;
+async function submitPost(){
+ const name = $("postName").value.trim() || getMyName() || "Ẩn danh";
+ const content = $("postContent").value.trim();
+ const status = $("postStatus");
 
- $("keyStatus").innerHTML =
-  "MÃ ĐỊNH DANH: <span class='code-pill'>" + escapeHtml(reqCode) + "</span>\n" +
-  "LỆNH MÁY CHỦ: <code>" + escapeHtml(cmd) + "</code>\n" +
-  "Đang tạo yêu cầu...";
- try{ await navigator.clipboard.writeText(cmd); }catch(e){}
+ if(content.length < 5){
+  Toast.warn("Nội dung lời chúc ít nhất 5 ký tự.");
+  status.textContent = "Nội dung lời chúc ít nhất 5 ký tự.";
+  return;
+ }
+
+ status.textContent = "ĐANG ĐĂNG...";
+
+ const newPost = {
+  name: name,
+  content: content,
+  created_at: new Date().toISOString()
+ };
 
  try{
-  await tgApi("sendMessage", {
-   chat_id: TG_ADMIN_CHAT_ID,
-   text:
-    "🔑 <b>YÊU CẦU GET KEY</b>\n" +
-    "Mã định danh: <code>" + escapeHtml(reqCode) + "</code>\n" +
-    "Lệnh máy chủ: <code>" + escapeHtml(cmd) + "</code>\n" +
-    "Bot: @" + TG_BOT_USERNAME + "\n" +
-    "Thời gian: " + new Date().toLocaleString("vi-VN"),
-   parse_mode: "HTML"
+  await api("/rest/v1/wishes", {
+   method: "POST",
+   headers: { "Prefer": "return=minimal" },
+   body: JSON.stringify({ username: name, content: content })
   });
  }catch(e){}
 
- const tgLink = "https://t.me/" + TG_BOT_USERNAME + "?text=" + encodeURIComponent(cmd);
+ const local = getLocalPosts();
+ local.unshift(newPost);
+ saveLocalPosts(local);
 
- $("keyStatus").innerHTML =
-  "MÃ ĐỊNH DANH: <span class='code-pill'>" + escapeHtml(reqCode) + "</span>\n" +
-  "LỆNH: <code>" + escapeHtml(cmd) + "</code>\n" +
-  "Bước 1: Bấm nút dưới để mở Bot Telegram\n" +
-  "Bước 2: Bấm START và gửi lệnh /getkey\n" +
-  "Bot sẽ tự động gửi KEY về đây!\n" +
-  '<a href="' + tgLink + '" target="_blank" rel="noopener">MỞ TELEGRAM @' + escapeHtml(TG_BOT_USERNAME) + '</a>';
+ $("postContent").value = "";
+ status.textContent = "ĐÃ ĐĂNG LỜI CHÚC!";
+ Toast.success("Đăng lời chúc thành công!");
 
- startKeyPolling(reqCode);
-}
-
-function pasteKey(){
- if(!navigator.clipboard || !navigator.clipboard.readText){
-  setStatus("keyStatus", "Trình duyệt không hỗ trợ dán tự động.", "error");
-  return;
- }
- navigator.clipboard.readText().then(text => {
-  const val = String(text || "").trim();
-  if(!val){ setStatus("keyStatus", "Bộ nhớ tạm trống.", "error"); return; }
-  $("keyInput").value = val;
-  setStatus("keyStatus", "Đã dán KEY! Bấm XÁC NHẬN.", "success");
- }).catch(() => {
-  setStatus("keyStatus", "Không đọc được bộ nhớ tạm.", "error");
- });
-}
-
-function confirmKey(){
- const val = $("keyInput").value.trim();
- if(!val){
-  setStatus("keyStatus", "Vui lòng nhập KEY.", "error");
-  return;
- }
- if(!isKeyValid(val)){
-  setStatus("keyStatus", "KEY KHÔNG HỢP LỆ! Bấm GET KEY (FREE) để lấy KEY từ bot.", "error");
-  return;
- }
-
- localStorage.setItem("xmo_activated", "1");
- localStorage.setItem("xmo_active_key", val);
- stopKeyPolling();
- enterApp();
-}
-
-function startKeyPolling(reqCode){
- stopKeyPolling();
- pollKeyOnce(reqCode);
- keyPollTimer = setInterval(() => pollKeyOnce(reqCode), 2500);
-}
-function stopKeyPolling(){
- if(keyPollTimer){ clearInterval(keyPollTimer); keyPollTimer = null; }
-}
-
-async function pollKeyOnce(reqCode){
+ // Gửi thông báo admin
  try{
-  const r = await fetch(TG_API + "/getUpdates?offset=" + tgOffset + "&timeout=0");
-  const j = await r.json();
-  if(!j.ok || !Array.isArray(j.result)) return;
-
-  for(const upd of j.result){
-   tgOffset = upd.update_id + 1;
-   const msg = upd.message || upd.edited_message || upd.channel_post;
-   if(!msg || !msg.text) continue;
-   const text = String(msg.text).trim();
-   const lower = text.toLowerCase();
-   const chatId = msg.chat && msg.chat.id;
-   if(!chatId) continue;
-
-   if(lower.startsWith("/getkey")){
-    const parts = text.split(/\s+/);
-    const code = parts[1] || "";
-    if(!code || code.toUpperCase() === reqCode.toUpperCase()){
-     const key = "XMO-" + reqCode + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
-     saveValidKey(key);
-
-     try{
-      await tgApi("sendMessage", {
-       chat_id: chatId,
-       text:
-        "✅ <b>KEY CỦA BẠN</b>\n" +
-        "🔑 KEY: <code>" + escapeHtml(key) + "</code>\n" +
-        "Dán KEY này vào website để sử dụng!",
-       parse_mode: "HTML"
-      });
-     }catch(e){}
-
-     try{
-      await tgApi("sendMessage", {
-       chat_id: TG_ADMIN_CHAT_ID,
-       text:
-        "✅ <b>ĐÃ CẤP KEY</b>\n" +
-        "Mã: <code>" + escapeHtml(reqCode) + "</code>\n" +
-        "KEY: <code>" + escapeHtml(key) + "</code>\n" +
-        "Chat ID: <code>" + chatId + "</code>",
-       parse_mode: "HTML"
-      });
-     }catch(e){}
-
-     stopKeyPolling();
-     $("keyInput").value = key;
-     $("keyStatus").innerHTML = "✅ ĐÃ NHẬN KEY TỪ BOT:<br><span class='code-pill'>" + escapeHtml(key) + "</span>";
-     setTimeout(() => confirmKey(), 900);
-     return;
-    }
-   }
-  }
- }catch(e){}
-}
-
-/* ================== MAIN APP ================== */
-function enterApp(){
- stopKeyPolling();
- $("keyScreen").classList.add("hidden");
- $("mainScreen").classList.remove("hidden");
-}
-
-function normalizeTargetAny(raw){
- let v = String(raw || "").trim();
- if(!v) return null;
-
- // ID số
- if(/^-?\d+$/.test(v)){
-  return { kind:"chat_id", value:v, label:v };
- }
-
- // @username
- if(v.startsWith("@")){
-  const u = v.slice(1).replace(/^\/+/, "");
-  if(/^[a-zA-Z0-9_]{4,32}$/.test(u)){
-   return { kind:"username", value:u, label:"@" + u };
-  }
-  return null;
- }
-
- // Link t.me / telegram.me
- if(/^https?:\/\//i.test(v) || /(^|\.)t\.me\/|telegram\.me\//i.test(v)){
-  let urlStr = v;
-  if(!/^https?:\/\//i.test(urlStr)) urlStr = "https://" + urlStr;
-  try{
-   const u = new URL(urlStr);
-   const host = u.hostname.toLowerCase();
-   if(host !== "t.me" && host !== "telegram.me" && host !== "www.t.me"){
-    return null;
-   }
-   const path = u.pathname.replace(/^\/+/, "").replace(/\/+$/, "");
-   if(!path) return null;
-
-   const first = path.split("/")[0];
-   // Link nhóm công khai: t.me/tennhom
-   if(/^[a-zA-Z0-9_]{4,32}$/.test(first)){
-    return { kind:"username", value:first, label:"https://t.me/" + first, isLink:true };
-   }
-   return null;
-  }catch(e){
-   return null;
-  }
- }
-
- // Username trần không có @
- if(/^[a-zA-Z0-9_]{4,32}$/.test(v)){
-  return { kind:"username", value:v, label:"@" + v };
- }
-
- return null;
-}
-
-async function resolveChatId(raw){
- const target = normalizeTargetAny(raw);
- if(!target){
-  throw new Error("Định dạng không hợp lệ. Nhập ID số, @username hoặc link t.me/nhom");
- }
-
- if(target.kind === "chat_id"){
-  // Thử gửi thẳng bằng chat_id
-  return { chatId: target.value, target };
- }
-
- try{
-  const res = await tgApi("getChat", { chat_id: "@" + target.value });
-  if(res && res.result && res.result.id){
-   return { chatId: res.result.id, target };
-  }
-  throw new Error("Không tìm thấy chat");
- }catch(err){
-  // Nếu là link nhóm, thử bằng link trực tiếp
-  if(target.isLink){
-   try{
-    const res2 = await tgApi("getChat", { chat_id: target.label });
-    if(res2 && res2.result && res2.result.id){
-     return { chatId: res2.result.id, target };
-    }
-   }catch(e2){}
-  }
-  throw new Error(
-   "Không gửi được tới " + target.label + ".\n" +
-   "• Nếu là người dùng: họ phải bấm /start với bot trước\n" +
-   "• Nếu là nhóm: phải thêm bot vào nhóm trước\n" +
-   "Chi tiết: " + err.message
+  await tgSend(TG_ADMIN_CHAT_ID,
+   "📝 <b>LỜI CHÚC MỚI</b>\n" +
+   "👤 " + escapeHtml(name) + "\n" +
+   "💬 " + escapeHtml(content) + "\n" +
+   "🕒 " + new Date().toLocaleString("vi-VN")
   );
+ }catch(e){}
+
+ setTimeout(() => {
+  showTab("home");
+  loadPosts();
+ }, 700);
+}
+
+/* ================== BƯỚC 1: YOUTUBE ================== */
+function openYoutube(){
+ window.open(YOUTUBE_LINK, "_blank");
+ Toast.info("Hãy nhấn ĐĂNG KÝ (Subscribe) kênh YouTube admin!");
+}
+
+/* ================== BƯỚC 2: TELEGRAM + TOKEN ================== */
+function openTelegramGroup(){
+ window.open(TG_GROUP_LINK, "_blank");
+ Toast.info("Vào nhóm Telegram và gửi lệnh /gettoken để nhận TOKEN!");
+
+ const box = $("tokenBox");
+ box.classList.remove("hidden");
+ box.innerHTML =
+  "Đã mở nhóm Telegram.<br>" +
+  "Gửi lệnh <span class='code-pill'>/gettoken</span> trong nhóm để nhận TOKEN.<br>" +
+  "Sau đó dán TOKEN vào ô BƯỚC 3.";
+}
+
+/* ================== BƯỚC 3: LƯU TOKEN ================== */
+function isValidToken(t){
+ const k = String(t || "").trim().toUpperCase();
+ if(!k) return false;
+ return /^BANG_[A-Z0-9]{4}_MINIGAME_2026_[A-Z0-9]{3}_[A-Z0-9]{4}$/.test(k);
+}
+
+function loadSavedToken(){
+ const saved = localStorage.getItem("mg_token") || "";
+ if(saved){
+  $("tokenInput").value = saved;
+  if(isValidToken(saved)){
+   $("tokenStatus").textContent = "✅ TOKEN ĐÃ LƯU. Bạn đã đủ điều kiện tham gia mini game!";
+   showReward();
+  }
  }
 }
 
-async function sendOnce(silent){
- const rawTarget = $("tgTarget").value.trim();
- const message = $("tgMessage").value.trim();
+function saveToken(){
+ const raw = $("tokenInput").value.trim().toUpperCase();
+ const status = $("tokenStatus");
 
- if(!rawTarget){
-  if(!silent) setStatus("status", "Vui lòng nhập ID / @username / link nhóm Telegram.", "error");
-  return false;
+ if(!raw){
+  Toast.warn("Vui lòng nhập TOKEN do bot gửi.");
+  status.textContent = "Vui lòng nhập TOKEN trước khi lưu.";
+  return;
  }
- if(!message){
-  if(!silent) setStatus("status", "Vui lòng nhập nội dung tin nhắn.", "error");
-  return false;
+
+ if(!isValidToken(raw)){
+  Toast.error("TOKEN không hợp lệ! Định dạng: BANG_XXXX_MINIGAME_2026_XXX_XXXX");
+  status.textContent = "TOKEN KHÔNG HỢP LỆ!\nĐịnh dạng đúng: BANG_XXXX_MINIGAME_2026_XXX_XXXX";
+  return;
  }
+
+ localStorage.setItem("mg_token", raw);
+ Toast.success("Lưu TOKEN thành công!");
+ status.textContent = "✅ ĐÃ LƯU TOKEN! Bạn đã đủ điều kiện tham gia mini game.";
+ showReward();
 
  try{
-  const { chatId, target } = await resolveChatId(rawTarget);
+  tgSend(TG_ADMIN_CHAT_ID,
+   "🔑 <b>NGƯỜI CHƠI ĐÃ LƯU TOKEN</b>\n" +
+   "👤 " + escapeHtml(getMyName() || "N/A") + "\n" +
+   "🔑 TOKEN: <code>" + escapeHtml(raw) + "</code>\n" +
+   "🕒 " + new Date().toLocaleString("vi-VN")
+  );
+ }catch(e){}
+}
 
-  await tgApi("sendMessage", {
-   chat_id: chatId,
-   text: message,
-   parse_mode: "HTML",
-   disable_web_page_preview: false
-  });
+function showReward(){
+ const box = $("rewardBox");
+ box.classList.remove("hidden");
+ const token = localStorage.getItem("mg_token") || "";
+ let accCode = localStorage.getItem("mg_reward_" + token);
+ if(!accCode){
+  const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+  accCode = "VIP2026_" + token.split("_").slice(-1)[0] + "_" + rand;
+  localStorage.setItem("mg_reward_" + token, accCode);
+ }
+ $("rewardCode").textContent = accCode;
+}
 
-  if(!silent) setStatus("status", "✅ ĐÃ GỬI THÀNH CÔNG tới " + target.label, "success");
-  addLog("✅ Gửi OK → " + target.label);
-  return true;
+async function copyReward(){
+ const code = $("rewardCode").textContent || "";
+ try{
+  await navigator.clipboard.writeText(code);
+  Toast.success("Đã sao chép ACC VIP: " + code);
  }catch(e){
-  if(!silent) setStatus("status", "❌ LỖI: " + e.message, "error");
-  addLog("❌ Lỗi → " + e.message);
-  return false;
+  Toast.info("ACC VIP của bạn: " + code);
  }
 }
 
-async function sendTelegram(){
- const btn = $("sendBtn");
- btn.disabled = true;
- setStatus("status", "ĐANG GỬI...", "");
- await sendOnce(false);
- btn.disabled = false;
-}
-
-/* ================== AUTO SEND ================== */
-function toggleAuto(){
- const checked = $("autoSend").checked;
- if(checked){
-  const sec = Math.max(1, parseInt($("autoInterval").value || "5", 10));
-  startAuto(sec);
- }else{
-  stopAuto();
- }
-}
-
-function startAuto(seconds){
- stopAuto();
- setStatus("status", "🔁 AUTO GỬI đang bật (mỗi " + seconds + " giây)", "success");
- addLog("▶ Bật auto gửi mỗi " + seconds + "s");
- autoTimer = setInterval(async () => {
-  await sendOnce(true);
- }, seconds * 1000);
-}
-
-function stopAuto(){
- if(autoTimer){
-  clearInterval(autoTimer);
-  autoTimer = null;
-  addLog("⏹ Đã tắt auto gửi");
- }
-}
-
-/* ================== RESET ================== */
-function resetKey(){
- stopAuto();
- localStorage.removeItem("xmo_activated");
- localStorage.removeItem("xmo_active_key");
- $("mainScreen").classList.add("hidden");
- $("keyScreen").classList.remove("hidden");
- $("keyInput").value = "";
- setStatus("keyStatus", "Bấm GET KEY (FREE) để tạo lệnh /getkey và nhận KEY từ Bot Telegram", "");
-}
-
+/* ================== INIT ================== */
 (function init(){
- if(localStorage.getItem("xmo_activated") === "1"){
+ Toast.init();
+ Loading.init();
+
+ if(getToken() && getMyUid()){
   enterApp();
  }else{
-  $("keyScreen").classList.remove("hidden");
-  $("mainScreen").classList.add("hidden");
+  $("authScreen").classList.remove("hidden");
+  $("appScreen").classList.add("hidden");
  }
 })();
 </script>
