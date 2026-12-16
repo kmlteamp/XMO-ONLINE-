@@ -88,25 +88,6 @@ textarea{min-height:90px;resize:vertical}
  padding:5px 12px;border-radius:8px;margin:5px 0;letter-spacing:1px;
 }
 
-#authScreen{
- min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
- background:
-  radial-gradient(circle at 20% 10%, rgba(8,184,173,.2), transparent 45%),
-  radial-gradient(circle at 85% 90%, rgba(245,196,81,.12), transparent 45%),
-  linear-gradient(135deg,#041018,#073c50);
-}
-.auth-box{
- width:100%;max-width:410px;background:rgba(12,26,37,.96);
- border:1px solid var(--border);border-radius:20px;padding:26px 22px;
- box-shadow:0 18px 50px rgba(0,0,0,.65);
-}
-.auth-box .logo-wrap{margin-bottom:20px}
-.tab-row{display:flex;gap:8px;margin-bottom:16px;background:#050b12;padding:5px;border-radius:12px;border:1px solid var(--border)}
-.tab-btn{flex:1;background:transparent;color:var(--muted);box-shadow:none;padding:11px;border-radius:9px;font-size:13px}
-.tab-btn:hover{filter:none;box-shadow:none;background:rgba(255,255,255,.04)}
-.tab-btn.active{background:linear-gradient(135deg,#08b8ad,#058596);color:#fff;box-shadow:0 3px 12px rgba(8,184,173,.35)}
-.auth-form .status-msg{font-size:13px;margin-top:12px;color:var(--mint);white-space:pre-line;text-align:center;line-height:1.4}
-
 #appScreen{display:flex;flex-direction:column;min-height:100vh}
 .app-header{
  display:flex;align-items:center;gap:12px;padding:13px 16px;
@@ -121,7 +102,6 @@ textarea{min-height:90px;resize:vertical}
  border:1.5px solid rgba(105,232,203,.6);box-shadow:0 0 14px rgba(8,184,173,.4);
  overflow:hidden;
 }
-.header-logo img{width:100%;height:100%;object-fit:cover}
 .header-logo svg{width:26px;height:26px}
 .header-info{flex:1;min-width:0}
 .header-name{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -177,23 +157,6 @@ textarea{min-height:90px;resize:vertical}
 .movie-sub{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .movie-card button{margin-top:6px;padding:9px;font-size:12px;border-radius:9px;text-transform:uppercase}
 
-.user-list{display:flex;flex-direction:column;gap:10px}
-.user-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:12px;display:flex;align-items:center;gap:12px}
-.user-card .avatar{
- width:42px;height:42px;border-radius:50%;flex-shrink:0;
- background:linear-gradient(135deg,#08b8ad,#058596);
- display:flex;align-items:center;justify-content:center;
- font-weight:800;font-size:16px;color:#fff;border:2px solid rgba(105,232,203,.5);
- overflow:hidden;
-}
-.user-card .avatar img{width:100%;height:100%;object-fit:cover}
-.user-card .info{flex:1;min-width:0}
-.user-card .uname{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.user-card .uuid{font-size:11px;color:var(--mint);font-family:monospace;margin-top:2px}
-.user-card .card-btns{display:flex;gap:6px}
-.user-card button{padding:8px 12px;font-size:11px;border-radius:9px}
-.empty-msg{text-align:center;color:var(--muted);padding:26px 10px;font-size:14px}
-
 .setting-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:13px}
 .setting-card .label{font-size:11px;color:var(--muted);margin-bottom:7px;letter-spacing:1.2px;font-weight:700}
 .setting-card .value{font-weight:800;margin-bottom:10px;font-size:15px}
@@ -202,19 +165,6 @@ textarea{min-height:90px;resize:vertical}
  background:#050b12;padding:12px;border-radius:10px;
  border:1px dashed rgba(105,232,203,.6);margin-bottom:12px;word-break:break-all;
 }
-
-.chat-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;background:var(--panel);padding:10px 12px;border-radius:12px;border:1px solid var(--border)}
-.chat-header button{padding:8px 14px;font-size:12px;border-radius:9px;background:rgba(255,255,255,.06);box-shadow:none}
-.chat-title{font-weight:700;font-size:14px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chat-box{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:12px;min-height:260px;max-height:48vh;overflow-y:auto;margin-bottom:10px;display:flex;flex-direction:column;gap:8px}
-.msg{max-width:80%;padding:9px 13px;border-radius:14px;font-size:14px;word-wrap:break-word;line-height:1.35}
-.msg.mine{align-self:flex-end;background:linear-gradient(135deg,#08b8ad,#058596);color:#fff;border-bottom-right-radius:4px}
-.msg.other{align-self:flex-start;background:#1b3f4f;color:#fff;border-bottom-left-radius:4px}
-.msg .time{font-size:10px;opacity:.75;display:block;margin-top:4px}
-.msg .sender{font-size:11px;color:var(--mint);font-weight:700;display:block;margin-bottom:2px}
-.chat-input-row{display:flex;gap:8px}
-.chat-input-row input{flex:1;margin:0}
-.chat-input-row button{padding:12px 18px}
 
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:rgba(5,11,18,.96);border-top:1px solid var(--border);z-index:5}
 .bottom-nav button{flex:1;background:transparent;color:var(--muted);padding:14px 4px;font-size:12px;border-radius:0;box-shadow:none;letter-spacing:.3px;border-top:3px solid transparent}
@@ -252,28 +202,6 @@ textarea{min-height:90px;resize:vertical}
 .spinner{width:40px;height:40px;border:4px solid rgba(105,232,203,.2);border-top-color:var(--mint);border-radius:50%;margin:0 auto 14px;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .loading-box .ltext{font-size:13px;color:var(--muted);font-weight:600}
-
-.profile-box{text-align:center;padding:6px 0}
-.profile-avatar{
- width:92px;height:92px;border-radius:50%;margin:0 auto 12px;
- background:linear-gradient(135deg,#08b8ad,#058596);
- display:flex;align-items:center;justify-content:center;
- font-size:34px;font-weight:900;color:#fff;
- border:3px solid var(--mint);overflow:hidden;
-}
-.profile-avatar img{width:100%;height:100%;object-fit:cover}
-.profile-name{font-size:20px;font-weight:900}
-.profile-at{color:var(--mint);font-weight:700;margin-top:2px}
-.profile-uid{font-family:monospace;font-size:12px;color:var(--muted);margin-top:6px}
-.profile-links{display:flex;flex-direction:column;gap:8px;margin-top:16px}
-.profile-links a{
- display:block;text-decoration:none;color:#fff;font-weight:700;font-size:13px;
- background:rgba(255,255,255,.06);border:1px solid var(--border);
- border-radius:10px;padding:11px;text-align:center;
-}
-.profile-links a:hover{background:rgba(105,232,203,.12);border-color:var(--mint)}
-.profile-actions{display:flex;gap:8px;margin-top:16px}
-.profile-actions button{flex:1}
 
 .player-box{width:100%;max-width:760px;background:#040a10;border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.85)}
 .player-video-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#000}
@@ -342,45 +270,6 @@ textarea{min-height:90px;resize:vertical}
  </div>
 </div>
 
-<!-- AUTH SCREEN -->
-<div id="authScreen" class="hidden">
- <div class="auth-box">
-  <div class="logo-wrap">
-   <div class="logo-svg">
-    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-     <rect x="8" y="16" width="48" height="32" rx="8" stroke="#69E8CB" stroke-width="4"/>
-     <path d="M26 24L42 32L26 40V24Z" fill="#FFFFFF"/>
-     <circle cx="15" cy="24" r="2" fill="#69E8CB"/>
-     <circle cx="15" cy="40" r="2" fill="#69E8CB"/>
-     <circle cx="49" cy="24" r="2" fill="#69E8CB"/>
-     <circle cx="49" cy="40" r="2" fill="#69E8CB"/>
-    </svg>
-   </div>
-   <h1 class="brand-title">X-MO PHIM</h1>
-   <p class="brand-sub">Kho Phim · Model · Chất Lượng Cao</p>
-  </div>
-
-  <div class="tab-row">
-   <button id="tabLogin" class="tab-btn active" onclick="switchAuthTab('login')">ĐĂNG NHẬP</button>
-   <button id="tabRegister" class="tab-btn" onclick="switchAuthTab('register')">ĐĂNG KÝ</button>
-  </div>
-
-  <div id="loginForm" class="auth-form">
-   <input id="loginUser" placeholder="Tên đăng nhập" autocomplete="username">
-   <input id="loginPass" type="password" placeholder="Mật khẩu" autocomplete="current-password">
-   <button class="primary-btn" onclick="doLogin()">ĐĂNG NHẬP</button>
-   <p id="loginStatus" class="status-msg"></p>
-  </div>
-
-  <div id="registerForm" class="auth-form hidden">
-   <input id="regUser" placeholder="Tên đăng nhập (3-20 ký tự, a-z 0-9 _)" autocomplete="username">
-   <input id="regPass" type="password" placeholder="Mật khẩu (tối thiểu 6 ký tự)" autocomplete="new-password">
-   <button class="primary-btn" onclick="doRegister()">ĐĂNG KÝ</button>
-   <p id="regStatus" class="status-msg"></p>
-  </div>
- </div>
-</div>
-
 <!-- APP SCREEN -->
 <div id="appScreen" class="hidden">
  <header class="app-header">
@@ -391,8 +280,8 @@ textarea{min-height:90px;resize:vertical}
    </svg>
   </div>
   <div class="header-info">
-   <div class="header-name" id="myName">...</div>
-   <div class="header-uid" id="myUid">...</div>
+   <div class="header-name" id="myName">X-MO PHIM</div>
+   <div class="header-uid" id="myUid">KEY ĐÃ KÍCH HOẠT</div>
   </div>
  </header>
 
@@ -430,49 +319,12 @@ textarea{min-height:90px;resize:vertical}
    <div id="movieGrid" class="movie-grid"></div>
   </div>
 
-  <div id="communityScreen" class="hidden">
-   <div class="search-box">
-    <input id="searchInput" placeholder="Tìm tên hoặc UID (BANG_...)">
-    <button onclick="doSearch()">TÌM</button>
-   </div>
-
-   <div class="section-title">NGƯỜI DÙNG / KẾT BẠN</div>
-   <div id="searchResults" class="user-list">
-    <p class="empty-msg">Nhập tên hoặc UID để tìm bạn bè</p>
-   </div>
-
-   <div class="section-title" style="margin-top:18px">GROUP CỘNG ĐỒNG</div>
-   <div id="groupMessages" class="chat-box"></div>
-   <div class="chat-input-row">
-    <input id="groupInput" placeholder="Nhắn tin vào group...">
-    <button onclick="sendGroupMessage()">GỬI</button>
-   </div>
-  </div>
-
-  <div id="chatScreen" class="hidden">
-   <div class="chat-header">
-    <button onclick="backToCommunity()">QUAY LẠI</button>
-    <div class="chat-title" id="chatTitle">...</div>
-   </div>
-   <div id="chatMessages" class="chat-box"></div>
-   <div class="chat-input-row">
-    <input id="chatInput" placeholder="Nhắn tin...">
-    <button onclick="sendChatMessage()">GỬI</button>
-   </div>
-  </div>
-
   <div id="settingsScreen" class="hidden">
    <h2 style="margin:0 0 14px;font-size:18px">CÀI ĐẶT</h2>
 
    <div class="setting-card">
-    <div class="label">ID NGƯỜI DÙNG</div>
-    <div class="uid-value" id="settingsUid">—</div>
-    <button onclick="copyMyUid()">SAO CHÉP UID</button>
-   </div>
-
-   <div class="setting-card">
-    <div class="label">TÊN NGƯỜI DÙNG</div>
-    <div class="value" id="settingsUsername">—</div>
+    <div class="label">TRẠNG THÁI KEY</div>
+    <div class="uid-value" id="settingsKey">—</div>
    </div>
 
    <div class="setting-card">
@@ -480,7 +332,7 @@ textarea{min-height:90px;resize:vertical}
    </div>
 
    <div class="setting-card">
-    <button class="ghost-btn" onclick="doLogout()">ĐĂNG XUẤT</button>
+    <button class="ghost-btn" onclick="resetKey()">ĐỔI KEY / ĐĂNG XUẤT</button>
    </div>
   </div>
 
@@ -488,49 +340,11 @@ textarea{min-height:90px;resize:vertical}
 
  <nav class="bottom-nav">
   <button id="navMovie" onclick="showMovies()">PHIM</button>
-  <button id="navCommunity" onclick="showCommunity()">CỘNG ĐỒNG</button>
-  <button id="navProfile" onclick="showMyProfile()">HỒ SƠ</button>
   <button id="navSettings" onclick="showSettings()">CÀI ĐẶT</button>
  </nav>
 </div>
 
-<div id="profileModal" class="modal-overlay">
- <div class="modal-box">
-  <div class="profile-box">
-   <div class="profile-avatar" id="pfAvatar">?</div>
-   <div class="profile-name" id="pfName">—</div>
-   <div class="profile-at" id="pfAt">@—</div>
-   <div class="profile-uid" id="pfUid">—</div>
-   <div class="profile-links" id="pfLinks"></div>
-   <div class="profile-actions">
-    <button class="primary-btn" id="pfChatBtn" onclick="pfChat()">NHẮN TIN</button>
-    <button class="ghost-btn" onclick="closeProfileModal()">ĐÓNG</button>
-   </div>
-  </div>
- </div>
-</div>
-
-<div id="editProfileModal" class="modal-overlay">
- <div class="modal-box">
-  <h3>CHỈNH SỬA HỒ SƠ</h3>
-  <label style="font-size:12px;color:var(--muted);font-weight:700">TÊN HIỂN THỊ</label>
-  <input id="editName" placeholder="Tên hiển thị">
-  <label style="font-size:12px;color:var(--muted);font-weight:700">@ TÊN (đổi 1 lần / 7 ngày)</label>
-  <input id="editAt" placeholder="@ten">
-  <label style="font-size:12px;color:var(--muted);font-weight:700">AVATAR URL</label>
-  <input id="editAvatar" placeholder="https://...">
-  <label style="font-size:12px;color:var(--muted);font-weight:700">TIKTOK</label>
-  <input id="editTiktok" placeholder="https://tiktok.com/@...">
-  <label style="font-size:12px;color:var(--muted);font-weight:700">FACEBOOK</label>
-  <input id="editFacebook" placeholder="https://facebook.com/...">
-  <div class="modal-btns">
-   <button class="ghost-btn" onclick="closeEditProfile()">HỦY</button>
-   <button class="primary-btn" onclick="saveProfile()">LƯU</button>
-  </div>
-  <p id="editStatus" class="status-msg"></p>
- </div>
-</div>
-
+<!-- PLAYER MODAL -->
 <div id="playerModal" class="modal-overlay">
  <div class="player-box">
   <div class="player-video-wrap">
@@ -547,6 +361,7 @@ textarea{min-height:90px;resize:vertical}
  </div>
 </div>
 
+<!-- BUG REPORT MODAL -->
 <div id="bugModal" class="modal-overlay">
  <div class="modal-box">
   <h3>BÁO LỖI X-MO PHIM</h3>
@@ -566,15 +381,11 @@ textarea{min-height:90px;resize:vertical}
 </div>
 
 <script>
-const SUPABASE_URL = "https://nmqfudtszdtmhvcxweyr.supabase.co";
-const SUPABASE_KEY = "sb_publishable_AVIQ480-ONei5kZFEw03IA_4t3I0ud7";
 const TG_BOT_TOKEN = "9107453221:AAGpH4FrA3AAT1nnz51l7X14qWhJ4Mmrhgc";
 const TG_BOT_USERNAME = "Bangxcabeta7mau1_bot";
 const TG_ADMIN_CHAT_ID = 8824294040;
 const TG_API = "https://api.telegram.org/bot" + TG_BOT_TOKEN;
-const EMAIL_DOMAIN = "gmail.com";
 const BRAND_NAME = "X-MO PHIM";
-const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 
 const defaultMovies = [
  {
@@ -635,11 +446,6 @@ const defaultMovies = [
 
 let allMovies = [...defaultMovies];
 let currentCategory = "ALL";
-let currentChatUser = null;
-let chatInterval = null;
-let groupInterval = null;
-let myProfile = null;
-let viewingProfile = null;
 let currentMovie = null;
 let tgOffset = 0;
 let keyPollTimer = null;
@@ -699,32 +505,7 @@ const Confirm = {
 };
 
 function $(id){ return document.getElementById(id); }
-function getToken(){ return localStorage.getItem("xmo_access_token"); }
-function getMyUid(){ return localStorage.getItem("xmo_supabase_uid"); }
-function getMyName(){ return localStorage.getItem("xmo_username"); }
-function getMyDisplayUid(){ return localStorage.getItem("xmo_display_uid"); }
-function setAuth(data){
- if(data.access_token) localStorage.setItem("xmo_access_token", data.access_token);
- if(data.username) localStorage.setItem("xmo_username", data.username);
- if(data.supabase_uid) localStorage.setItem("xmo_supabase_uid", data.supabase_uid);
- if(data.display_uid) localStorage.setItem("xmo_display_uid", data.display_uid);
-}
-function clearAuth(){
- ["xmo_access_token","xmo_username","xmo_supabase_uid","xmo_display_uid"].forEach(k => localStorage.removeItem(k));
-}
 function escapeHtml(s){ return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-function emailFromUsername(u){ return u.trim().toLowerCase() + "@" + EMAIL_DOMAIN; }
-function timeShort(iso){
- try{ return new Date(iso).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"}); }
- catch(e){ return ""; }
-}
-function getLocalMeta(){
- try{ return JSON.parse(localStorage.getItem("xmo_profile_meta") || "{}"); }
- catch(e){ return {}; }
-}
-function setLocalMeta(meta){
- localStorage.setItem("xmo_profile_meta", JSON.stringify(meta));
-}
 
 /* ================== TELEGRAM & KEY ================== */
 async function tgSend(chatId, text){
@@ -823,16 +604,10 @@ function confirmKey(){
  }
 
  localStorage.setItem("xmo_activated", "1");
+ localStorage.setItem("xmo_active_key", val);
  stopKeyPolling();
  Toast.success("KÍCH HOẠT KEY THÀNH CÔNG!");
- $("keyScreen").classList.add("hidden");
-
- if(getToken() && getMyUid()){
-  enterApp();
- }else{
-  $("authScreen").classList.remove("hidden");
-  $("appScreen").classList.add("hidden");
- }
+ enterApp();
 }
 
 function startKeyPolling(reqCode){
@@ -889,7 +664,7 @@ async function pollKeyOnce(reqCode){
      $("keyInput").value = key;
      $("keyStatus").innerHTML = "✅ ĐÃ NHẬN KEY TỪ BOT:<br><span class='code-pill'>" + escapeHtml(key) + "</span>";
      Toast.success("Đã nhận KEY từ Telegram!");
-     setTimeout(() => confirmKey(), 1000);
+     setTimeout(() => confirmKey(), 900);
      return;
     }
    }
@@ -897,285 +672,36 @@ async function pollKeyOnce(reqCode){
  }catch(e){}
 }
 
-/* ================== SUPABASE API ================== */
-async function api(path, options={}){
- const headers = {
-  "apikey": SUPABASE_KEY,
-  "Authorization": "Bearer " + (options.auth === false ? SUPABASE_KEY : (getToken() || SUPABASE_KEY)),
-  "Content-Type": "application/json",
-  ...(options.headers || {})
- };
- const res = await fetch(SUPABASE_URL + path, { ...options, headers });
- const data = await res.json().catch(() => ({}));
- if(!res.ok){
-  throw new Error(data.msg || data.error_description || data.message || "Lỗi máy chủ");
- }
- return data;
-}
-
-function switchAuthTab(tab){
- $("tabLogin").classList.toggle("active", tab === "login");
- $("tabRegister").classList.toggle("active", tab === "register");
- $("loginForm").classList.toggle("hidden", tab !== "login");
- $("registerForm").classList.toggle("hidden", tab !== "register");
- $("loginStatus").textContent = "";
- $("regStatus").textContent = "";
-}
-
-async function generateDisplayUid(supabaseUid){
- const short = supabaseUid.slice(0, 8).toUpperCase();
- for(let i = 0; i < 10; i++){
-  const rand = String(Math.floor(1000 + Math.random() * 9000));
-  const candidate = "BANG_" + short + "_" + rand;
-  try{
-   const check = await api("/rest/v1/profiles?display_uid=eq." + candidate + "&select=id", { auth: false });
-   if(!check || check.length === 0) return candidate;
-  }catch(e){ return candidate; }
- }
- return "BANG_" + short + "_" + Date.now().toString().slice(-4);
-}
-
-function renderAvatarHtml(profile){
- const meta = getLocalMeta();
- const avatar = (profile && profile.avatar_url) || (profile && profile.user_metadata && profile.user_metadata.avatar_url) || meta.avatar_url;
- if(avatar) return '<img src="' + escapeHtml(avatar) + '" alt="avatar">';
- const name = (profile && (profile.display_name || profile.username || (profile.user_metadata && profile.user_metadata.display_name))) || "?";
- return escapeHtml(String(name).charAt(0).toUpperCase());
-}
-
-function getProfileField(profile, key, fallback){
- if(!profile) return fallback || "";
- if(profile.user_metadata && profile.user_metadata[key] !== undefined && profile.user_metadata[key] !== null) return profile.user_metadata[key];
- if(profile[key] !== undefined && profile[key] !== null) return profile[key];
- const meta = getLocalMeta();
- if(meta[key] !== undefined && meta[key] !== null) return meta[key];
- return fallback || "";
-}
-
-function updateMyHeader(){
- const name = (myProfile && (myProfile.display_name || (myProfile.user_metadata && myProfile.user_metadata.display_name) || myProfile.username)) || getMyName() || "?";
- const uid = (myProfile && myProfile.display_uid) || getMyDisplayUid() || "—";
- $("myName").textContent = name;
- $("myUid").textContent = uid;
- $("settingsUsername").textContent = name;
- $("settingsUid").textContent = uid;
-
- const logo = $("headerLogo");
- const avatar = getProfileField(myProfile, "avatar_url", "");
- if(avatar){
-  logo.innerHTML = '<img src="' + escapeHtml(avatar) + '" alt="avatar">';
- }else{
-  logo.innerHTML = '<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="16" width="48" height="32" rx="8" stroke="#69E8CB" stroke-width="4"/><path d="M26 24L42 32L26 40V24Z" fill="#FFFFFF"/><circle cx="15" cy="24" r="2" fill="#69E8CB"/><circle cx="15" cy="40" r="2" fill="#69E8CB"/><circle cx="49" cy="24" r="2" fill="#69E8CB"/><circle cx="49" cy="40" r="2" fill="#69E8CB"/></svg>';
- }
-}
-
-async function loadMyProfile(){
- const me = getMyUid();
- if(!me) return;
- const localMeta = getLocalMeta();
-
- try{
-  const res = await api("/rest/v1/profiles?id=eq." + me + "&select=*");
-  if(res && res[0]) myProfile = { ...res[0] };
- }catch(e){}
-
- try{
-  const userRes = await api("/auth/v1/user");
-  if(userRes && userRes.user){
-   myProfile = myProfile || { id: userRes.user.id, username: getMyName(), display_uid: getMyDisplayUid() };
-   myProfile.user_metadata = userRes.user.user_metadata || {};
-   myProfile.email = userRes.user.email;
-  }
- }catch(e){}
-
- if(!myProfile){
-  myProfile = { id: me, username: getMyName(), display_uid: getMyDisplayUid(), user_metadata: localMeta };
- }else{
-  const merged = { ...localMeta, ...(myProfile.user_metadata || {}) };
-  if(!merged.avatar_url && myProfile.avatar_url) merged.avatar_url = myProfile.avatar_url;
-  if(!merged.display_name && myProfile.display_name) merged.display_name = myProfile.display_name;
-  if(!merged.at_name && myProfile.at_name) merged.at_name = myProfile.at_name;
-  myProfile.user_metadata = merged;
-  myProfile.display_uid = myProfile.display_uid || getMyDisplayUid();
-  myProfile.username = myProfile.username || getMyName();
- }
-
- updateMyHeader();
-}
-
-async function doRegister(){
- const username = $("regUser").value.trim().toLowerCase();
- const password = $("regPass").value;
- const status = $("regStatus");
-
- if(!/^[a-z0-9_]{3,20}$/.test(username) || password.length < 6){
-  Toast.warn("Tên 3-20 ký tự (a-z, 0-9, _). Mật khẩu tối thiểu 6 ký tự.");
-  status.textContent = "Tên 3-20 ký tự (a-z, 0-9, _). Mật khẩu tối thiểu 6 ký tự.";
-  return;
- }
- status.textContent = "ĐANG ĐĂNG KÝ...";
- Loading.show("Đang tạo tài khoản...");
-
- try{
-  const email = emailFromUsername(username);
-  const auth = await api("/auth/v1/signup", {
-   method: "POST", auth: false,
-   body: JSON.stringify({ email, password, data: { display_name: username, at_name: username } })
-  });
-  if(!auth.user) throw new Error("Không tạo được tài khoản.");
-
-  const sbUid = auth.user.id;
-  const displayUid = await generateDisplayUid(sbUid);
-
-  let token = auth.session ? auth.session.access_token : null;
-  if(!token){
-   try{
-    const loginRes = await api("/auth/v1/token?grant_type=password", {
-     method: "POST", auth: false,
-     body: JSON.stringify({ email, password })
-    });
-    token = loginRes.access_token;
-   }catch(e){}
-  }
-
-  if(token){
-   try{
-    await api("/rest/v1/profiles", {
-     method: "POST",
-     headers: { "Prefer": "return=minimal", "Authorization": "Bearer " + token },
-     body: JSON.stringify({ id: sbUid, username, display_uid: displayUid })
-    });
-   }catch(err){
-    try{
-     await api("/rest/v1/profiles?id=eq." + sbUid, {
-      method: "PATCH",
-      headers: { "Prefer": "return=minimal", "Authorization": "Bearer " + token },
-      body: JSON.stringify({ username, display_uid: displayUid })
-     });
-    }catch(e2){}
-   }
-  }
-
-  setAuth({ access_token: token || "", username, supabase_uid: sbUid, display_uid: displayUid });
-  setLocalMeta({ display_name: username, at_name: username });
-
-  try{
-   const tgUid = localStorage.getItem("xmo_telegram_uid") || "chưa có";
-   await tgSend(TG_ADMIN_CHAT_ID,
-    "<b>TÀI KHOẢN MỚI - " + BRAND_NAME + "</b>\n" +
-    "Tên: <code>" + escapeHtml(username) + "</code>\n" +
-    "ID Người chơi: <code>" + escapeHtml(displayUid) + "</code>\n" +
-    "Telegram UID: <code>" + escapeHtml(tgUid) + "</code>\n" +
-    new Date().toLocaleString("vi-VN")
-   );
-  }catch(e){}
-
-  Loading.hide();
-
-  if(token){
-   Toast.success("Đăng ký thành công!");
-   status.textContent = "ĐĂNG KÝ THÀNH CÔNG!";
-   setTimeout(() => enterApp(), 600);
-  }else{
-   Toast.warn("Tài khoản đã tạo nhưng chưa đăng nhập được.");
-   status.textContent = "Tắt 'Confirm email' trong Supabase rồi đăng nhập lại.";
-  }
- }catch(e){
-  Loading.hide();
-  const m = (e.message || "").toLowerCase();
-  if(m.includes("rate limit") || m.includes("too many")){
-   Toast.error("Quá nhiều yêu cầu.");
-   status.textContent = "Quá nhiều yêu cầu đăng ký.";
-  }else if(m.includes("already") || m.includes("duplicate") || m.includes("unique") || m.includes("exists")){
-   Toast.error("Tên đăng nhập đã tồn tại!");
-   status.textContent = "TÊN ĐĂNG NHẬP ĐÃ TỒN TẠI!";
-  }else{
-   Toast.error("Đăng ký thất bại: " + e.message);
-   status.textContent = "ĐĂNG KÝ THẤT BẠI: " + e.message;
-  }
- }
-}
-
-async function doLogin(){
- const username = $("loginUser").value.trim().toLowerCase();
- const password = $("loginPass").value;
- const status = $("loginStatus");
-
- if(!/^[a-z0-9_]{3,20}$/.test(username)){
-  Toast.warn("Tên đăng nhập không hợp lệ.");
-  status.textContent = "Tên đăng nhập không hợp lệ.";
-  return;
- }
- status.textContent = "ĐANG ĐĂNG NHẬP...";
- Loading.show("Đang đăng nhập...");
-
- try{
-  const email = emailFromUsername(username);
-  const res = await api("/auth/v1/token?grant_type=password", {
-   method: "POST", auth: false,
-   body: JSON.stringify({ email, password })
-  });
-
-  const sbUid = res.user.id;
-  setAuth({ access_token: res.access_token, username, supabase_uid: sbUid });
-
-  let displayUid = "";
-  try{
-   const prof = await api("/rest/v1/profiles?id=eq." + sbUid + "&select=*");
-   if(prof && prof[0]){
-    displayUid = prof[0].display_uid || "";
-    myProfile = prof[0];
-   }
-  }catch(e){}
-
-  if(!displayUid){
-   displayUid = await generateDisplayUid(sbUid);
-   try{
-    await api("/rest/v1/profiles", {
-     method: "POST",
-     headers: { "Prefer": "return=minimal" },
-     body: JSON.stringify({ id: sbUid, username, display_uid: displayUid })
-    });
-   }catch(e){
-    try{
-     await api("/rest/v1/profiles?id=eq." + sbUid, {
-      method: "PATCH",
-      headers: { "Prefer": "return=minimal" },
-      body: JSON.stringify({ username, display_uid: displayUid })
-     });
-    }catch(e2){}
-   }
-  }
-  setAuth({ display_uid: displayUid });
-
-  Loading.hide();
-  Toast.success("Đăng nhập thành công!");
-  status.textContent = "ĐĂNG NHẬP THÀNH CÔNG";
-  setTimeout(() => enterApp(), 400);
- }catch(e){
-  Loading.hide();
-  Toast.error("Sai tên đăng nhập hoặc mật khẩu.");
-  status.textContent = "SAI TÊN ĐĂNG NHẬP HOẶC MẬT KHẨU";
- }
-}
-
-async function enterApp(){
- $("authScreen").classList.add("hidden");
+/* ================== APP & MOVIES ================== */
+function enterApp(){
+ stopKeyPolling();
+ $("keyScreen").classList.add("hidden");
  $("appScreen").classList.remove("hidden");
- await loadMyProfile();
+
+ const activeKey = localStorage.getItem("xmo_active_key") || "VIP";
+ $("settingsKey").textContent = activeKey;
  renderMovies();
  showMovies();
 }
 
-/* ================== MOVIES ================== */
+function setActiveNav(id){
+ ["navMovie","navSettings"].forEach(x => $(x).classList.remove("active"));
+ if(id) $(id).classList.add("active");
+}
+
 function showMovies(){
- stopIntervals();
  $("movieScreen").classList.remove("hidden");
- $("communityScreen").classList.add("hidden");
- $("chatScreen").classList.add("hidden");
  $("settingsScreen").classList.add("hidden");
  setActiveNav("navMovie");
  renderMovies();
+}
+
+function showSettings(){
+ $("movieScreen").classList.add("hidden");
+ $("settingsScreen").classList.remove("hidden");
+ setActiveNav("navSettings");
+ const activeKey = localStorage.getItem("xmo_active_key") || "VIP";
+ $("settingsKey").textContent = activeKey;
 }
 
 function setCategory(cat, btn){
@@ -1197,7 +723,7 @@ function renderMovies(){
  const grid = $("movieGrid");
 
  if(list.length === 0){
-  grid.innerHTML = '<p class="empty-msg" style="grid-column:1/-1">Không tìm thấy phim phù hợp</p>';
+  grid.innerHTML = '<p class="empty-msg" style="grid-column:1/-1;text-align:center;color:var(--muted)">Không tìm thấy phim phù hợp</p>';
   return;
  }
 
@@ -1259,366 +785,21 @@ function closePlayer(){
  currentMovie = null;
 }
 
-/* ================== NAV ================== */
-function setActiveNav(id){
- ["navMovie","navCommunity","navProfile","navSettings"].forEach(x => $(x).classList.remove("active"));
- if(id) $(id).classList.add("active");
-}
-function stopIntervals(){
- if(chatInterval){ clearInterval(chatInterval); chatInterval = null; }
- if(groupInterval){ clearInterval(groupInterval); groupInterval = null; }
-}
-
-function showCommunity(){
- stopIntervals();
- $("movieScreen").classList.add("hidden");
- $("communityScreen").classList.remove("hidden");
- $("chatScreen").classList.add("hidden");
- $("settingsScreen").classList.add("hidden");
- setActiveNav("navCommunity");
- loadGroupMessages();
- groupInterval = setInterval(loadGroupMessages, 3000);
-}
-
-function showSettings(){
- stopIntervals();
- $("movieScreen").classList.add("hidden");
- $("communityScreen").classList.add("hidden");
- $("chatScreen").classList.add("hidden");
- $("settingsScreen").classList.remove("hidden");
- setActiveNav("navSettings");
-}
-
-function backToCommunity(){
- stopIntervals();
- currentChatUser = null;
- showCommunity();
-}
-
-/* ================== PROFILE ================== */
-async function showMyProfile(){
- stopIntervals();
- setActiveNav("navProfile");
- await loadMyProfile();
- openProfileModal(myProfile, true);
-}
-
-function openProfileModal(profile, isSelf){
- if(!profile){ Toast.warn("Không có dữ liệu hồ sơ."); return; }
- viewingProfile = profile;
- const name = getProfileField(profile, "display_name", profile.username || "Người dùng");
- const at = getProfileField(profile, "at_name", profile.username || "user");
- $("pfAvatar").innerHTML = renderAvatarHtml(profile);
- $("pfName").textContent = name;
- $("pfAt").textContent = "@" + String(at).replace(/^@/, "");
- $("pfUid").textContent = profile.display_uid || "—";
-
- const tiktok = getProfileField(profile, "tiktok_url", "");
- const facebook = getProfileField(profile, "facebook_url", "");
- const links = [];
- if(tiktok) links.push('<a href="' + escapeHtml(tiktok) + '" target="_blank" rel="noopener">TIKTOK</a>');
- if(facebook) links.push('<a href="' + escapeHtml(facebook) + '" target="_blank" rel="noopener">FACEBOOK</a>');
- $("pfLinks").innerHTML = links.length ? links.join("") : '<p class="empty-msg" style="padding:8px">Chưa có liên kết cộng đồng</p>';
-
- const chatBtn = $("pfChatBtn");
- if(isSelf){
-  chatBtn.textContent = "CHỈNH SỬA HỒ SƠ";
-  chatBtn.onclick = function(){ closeProfileModal(); openEditProfile(); };
- }else{
-  chatBtn.textContent = "NHẮN TIN";
-  chatBtn.onclick = function(){ pfChat(); };
- }
- $("profileModal").classList.add("show");
-}
-
-function closeProfileModal(){ $("profileModal").classList.remove("show"); }
-
-function pfChat(){
- if(!viewingProfile) return;
- const isSelf = viewingProfile.id === getMyUid();
- if(isSelf){ closeProfileModal(); openEditProfile(); return; }
- closeProfileModal();
- openChat(viewingProfile);
-}
-
-function openEditProfile(){
- if(!myProfile){ Toast.warn("Chưa tải được hồ sơ."); return; }
- $("editName").value = getProfileField(myProfile, "display_name", myProfile.username || "");
- $("editAt").value = getProfileField(myProfile, "at_name", myProfile.username || "");
- $("editAvatar").value = getProfileField(myProfile, "avatar_url", "");
- $("editTiktok").value = getProfileField(myProfile, "tiktok_url", "");
- $("editFacebook").value = getProfileField(myProfile, "facebook_url", "");
- $("editStatus").textContent = "";
- $("editProfileModal").classList.add("show");
-}
-
-function closeEditProfile(){ $("editProfileModal").classList.remove("show"); }
-
-function canChangeAt(){
- const lastStr = getProfileField(myProfile, "at_changed_at", "");
- if(!lastStr) return true;
- const last = new Date(lastStr).getTime();
- if(isNaN(last)) return true;
- return (Date.now() - last) >= SEVEN_DAYS_MS;
-}
-
-async function saveProfile(){
- if(!myProfile) return;
- const newName = $("editName").value.trim();
- const newAtRaw = $("editAt").value.trim().replace(/^@/, "").toLowerCase();
- const newAvatar = $("editAvatar").value.trim();
- const newTiktok = $("editTiktok").value.trim();
- const newFacebook = $("editFacebook").value.trim();
- const status = $("editStatus");
-
- if(newName.length < 2 || newName.length > 30){
-  Toast.warn("Tên hiển thị 2-30 ký tự.");
-  status.textContent = "Tên hiển thị 2-30 ký tự.";
-  return;
- }
- if(!/^[a-z0-9_]{3,20}$/.test(newAtRaw)){
-  Toast.warn("@ tên chỉ gồm a-z, 0-9, _ (3-20 ký tự).");
-  status.textContent = "@ tên chỉ gồm a-z, 0-9, _ (3-20 ký tự).";
-  return;
- }
-
- const oldAt = String(getProfileField(myProfile, "at_name", myProfile.username || "")).replace(/^@/, "").toLowerCase();
- const atChanged = newAtRaw !== oldAt;
-
- if(atChanged && !canChangeAt()){
-  const last = new Date(getProfileField(myProfile, "at_changed_at", "")).getTime();
-  const next = new Date(last + SEVEN_DAYS_MS);
-  Toast.warn("Chỉ được đổi @ tên 1 lần mỗi 7 ngày.");
-  status.textContent = "Chưa thể đổi @ tên. Lần tiếp: " + next.toLocaleString("vi-VN");
-  return;
- }
-
- Loading.show("Đang lưu hồ sơ...");
- status.textContent = "ĐANG LƯU...";
-
- const nowIso = new Date().toISOString();
- const metaUpdate = {
-  display_name: newName,
-  at_name: newAtRaw,
-  avatar_url: newAvatar,
-  tiktok_url: newTiktok,
-  facebook_url: newFacebook,
-  at_changed_at: atChanged ? nowIso : getProfileField(myProfile, "at_changed_at", "")
- };
-
- try{
-  try{
-   await api("/auth/v1/user", {
-    method: "PUT",
-    body: JSON.stringify({ data: metaUpdate })
-   });
-  }catch(e){}
-
-  setLocalMeta({ ...getLocalMeta(), ...metaUpdate });
-
-  try{
-   const payload = { username: newName };
-   await api("/rest/v1/profiles?id=eq." + myProfile.id, {
-    method: "PATCH",
-    headers: { "Prefer": "return=minimal" },
-    body: JSON.stringify(payload)
-   });
-  }catch(e){}
-
-  myProfile = {
-   ...myProfile,
-   user_metadata: { ...(myProfile.user_metadata || {}), ...metaUpdate }
-  };
-
-  updateMyHeader();
-  Loading.hide();
-  Toast.success("Đã cập nhật hồ sơ!");
-  status.textContent = "ĐÃ LƯU HỒ SƠ.";
-  setTimeout(closeEditProfile, 500);
- }catch(e){
-  Loading.hide();
-  Toast.error("Lưu thất bại: " + e.message);
-  status.textContent = "LỖI: " + e.message;
- }
-}
-
-/* ================== SEARCH & CHAT ================== */
-async function doSearch(){
- const q = $("searchInput").value.trim();
- const box = $("searchResults");
- if(q.length < 2){
-  Toast.info("Nhập ít nhất 2 ký tự để tìm.");
-  box.innerHTML = '<p class="empty-msg">Nhập ít nhất 2 ký tự để tìm.</p>';
-  return;
- }
- box.innerHTML = '<p class="empty-msg">Đang tìm...</p>';
- try{
-  const enc = encodeURIComponent(q);
-  const url = "/rest/v1/profiles?or=(username.ilike.%25" + enc + "%25,display_uid.ilike.%25" + enc + "%25)&limit=20";
-  const list = await api(url);
-  if(!list || list.length === 0){
-   Toast.info("Không tìm thấy người dùng nào.");
-   box.innerHTML = '<p class="empty-msg">Không tìm thấy người dùng nào</p>';
-   return;
-  }
-  const myId = getMyUid();
-  const filtered = list.filter(u => u.id !== myId);
-  if(filtered.length === 0){
-   Toast.info("Chỉ tìm thấy chính bạn.");
-   box.innerHTML = '<p class="empty-msg">Chỉ tìm thấy chính bạn</p>';
-   return;
-  }
-  Toast.success("Tìm thấy " + filtered.length + " người dùng.");
-  box.innerHTML = filtered.map(u => {
-   const uname = u.display_name || u.username || "?";
-   const at = u.at_name || u.username || "user";
-   return '<div class="user-card">' +
-    '<div class="avatar">' + renderAvatarHtml(u) + '</div>' +
-    '<div class="info">' +
-     '<div class="uname">' + escapeHtml(uname) + '</div>' +
-     '<div class="uuid">@' + escapeHtml(String(at).replace(/^@/,"")) + ' · ' + escapeHtml(u.display_uid || "—") + '</div>' +
-    '</div>' +
-    '<div class="card-btns">' +
-     '<button onclick=\'openProfileFromCard(' + JSON.stringify(u).replace(/'/g, "&#39;") + ')\'>HỒ SƠ</button>' +
-     '<button onclick=\'openChat(' + JSON.stringify(u).replace(/'/g, "&#39;") + ')\'>CHAT</button>' +
-    '</div>' +
-   '</div>';
-  }).join("");
- }catch(e){
-  Toast.error("Lỗi tìm kiếm: " + e.message);
-  box.innerHTML = '<p class="empty-msg">Lỗi tìm kiếm: ' + escapeHtml(e.message) + '</p>';
- }
-}
-
-function openProfileFromCard(user){
- openProfileModal(user, false);
-}
-
-function openChat(user){
- stopIntervals();
- currentChatUser = user;
- $("movieScreen").classList.add("hidden");
- $("communityScreen").classList.add("hidden");
- $("settingsScreen").classList.add("hidden");
- $("chatScreen").classList.remove("hidden");
- setActiveNav("navCommunity");
- $("chatTitle").textContent = (user.display_name || user.username) + " · " + (user.display_uid || "");
- $("chatMessages").innerHTML = '<p class="empty-msg">Đang tải tin nhắn...</p>';
- loadChatMessages();
- chatInterval = setInterval(loadChatMessages, 3000);
-}
-
-async function loadChatMessages(){
- if(!currentChatUser) return;
- const me = getMyUid();
- const other = currentChatUser.id;
- try{
-  const a = await api("/rest/v1/messages?sender_id=eq." + me + "&receiver_id=eq." + other + "&order=created_at.asc&limit=100");
-  const b = await api("/rest/v1/messages?sender_id=eq." + other + "&receiver_id=eq." + me + "&order=created_at.asc&limit=100");
-  const all = [...(a || []), ...(b || [])].sort((x, y) => new Date(x.created_at) - new Date(y.created_at));
-  const box = $("chatMessages");
-  if(all.length === 0){
-   box.innerHTML = '<p class="empty-msg">Chưa có tin nhắn. Hãy bắt chuyện</p>';
-   return;
-  }
-  box.innerHTML = all.map(m => {
-   const mine = m.sender_id === me;
-   return '<div class="msg ' + (mine ? "mine" : "other") + '">' +
-    escapeHtml(m.content) +
-    '<span class="time">' + escapeHtml(timeShort(m.created_at)) + '</span>' +
-   '</div>';
-  }).join("");
-  box.scrollTop = box.scrollHeight;
- }catch(e){
-  $("chatMessages").innerHTML = '<p class="empty-msg">Lỗi tải tin: ' + escapeHtml(e.message) + '</p>';
- }
-}
-
-async function sendChatMessage(){
- const input = $("chatInput");
- const content = input.value.trim();
- if(!content || !currentChatUser) return;
- const me = getMyUid();
- input.value = "";
- try{
-  await api("/rest/v1/messages", {
-   method: "POST",
-   headers: { "Prefer": "return=minimal" },
-   body: JSON.stringify({ sender_id: me, receiver_id: currentChatUser.id, content })
-  });
-  await loadChatMessages();
- }catch(e){
-  Toast.error("Lỗi gửi tin: " + e.message);
- }
-}
-
-async function loadGroupMessages(){
- try{
-  const res = await api("/rest/v1/messages?receiver_id=is.null&order=created_at.asc&limit=100");
-  const box = $("groupMessages");
-  if(!res || res.length === 0){
-   box.innerHTML = '<p class="empty-msg">Chưa có tin nhắn trong group.</p>';
-   return;
-  }
-  const me = getMyUid();
-  box.innerHTML = res.map(m => {
-   const mine = m.sender_id === me;
-   return '<div class="msg ' + (mine ? "mine" : "other") + '">' +
-    (mine ? "" : '<span class="sender">' + escapeHtml(String(m.sender_id).slice(0, 8)) + '...</span>') +
-    escapeHtml(m.content) +
-    '<span class="time">' + escapeHtml(timeShort(m.created_at)) + '</span>' +
-   '</div>';
-  }).join("");
-  box.scrollTop = box.scrollHeight;
- }catch(e){
-  $("groupMessages").innerHTML = '<p class="empty-msg">Lỗi: ' + escapeHtml(e.message) + '</p>';
- }
-}
-
-async function sendGroupMessage(){
- const input = $("groupInput");
- const content = input.value.trim();
- if(!content) return;
- const me = getMyUid();
- input.value = "";
- try{
-  await api("/rest/v1/messages", {
-   method: "POST",
-   headers: { "Prefer": "return=minimal" },
-   body: JSON.stringify({ sender_id: me, receiver_id: null, content })
-  });
-  await loadGroupMessages();
- }catch(e){
-  Toast.error("Lỗi gửi tin: " + e.message);
- }
-}
-
-async function copyMyUid(){
- const v = getMyDisplayUid() || "";
- try{
-  await navigator.clipboard.writeText(v);
-  Toast.success("Đã sao chép UID: " + v);
- }catch(e){
-  Toast.info("UID của bạn: " + v);
- }
-}
-
-async function doLogout(){
- const ok = await Confirm.ask("Bạn chắc chắn muốn đăng xuất khỏi " + BRAND_NAME + "?", {
-  title: "ĐĂNG XUẤT", okText: "ĐĂNG XUẤT", cancelText: "Ở LẠI", danger: true
+async function resetKey(){
+ const ok = await Confirm.ask("Bạn muốn xóa KEY hiện tại và quay lại màn hình nhập KEY?", {
+  title: "ĐỔI KEY", okText: "ĐỒNG Ý", cancelText: "HỦY", danger: true
  });
  if(!ok) return;
- stopIntervals();
- clearAuth();
- myProfile = null;
+ localStorage.removeItem("xmo_activated");
+ localStorage.removeItem("xmo_active_key");
  $("appScreen").classList.add("hidden");
- $("authScreen").classList.remove("hidden");
- $("loginUser").value = "";
- $("loginPass").value = "";
- $("loginStatus").textContent = "";
- Toast.success("Đã đăng xuất.");
+ $("keyScreen").classList.remove("hidden");
+ $("keyInput").value = "";
+ $("keyStatus").innerHTML = "Bấm GET KEY (FREE) để tạo lệnh /getkey và nhận KEY từ Bot Telegram";
+ Toast.success("Đã quay lại màn hình nhập KEY.");
 }
 
+/* ================== BUG REPORT ================== */
 function openBugReport(){
  $("bugModal").classList.add("show");
  $("bugEmail").value = "";
@@ -1649,13 +830,11 @@ async function submitBugReport(){
  Loading.show("Đang gửi báo lỗi...");
 
  try{
-  const username = getMyName() || "N/A";
-  const displayUid = getMyDisplayUid() || "N/A";
+  const activeKey = localStorage.getItem("xmo_active_key") || "N/A";
   const msg =
    "<b>BÁO LỖI MỚI - " + BRAND_NAME + "</b>\n" +
    "Loại: " + escapeHtml(type) + "\n" +
-   "Người gửi: <code>" + escapeHtml(username) + "</code>\n" +
-   "UID: <code>" + escapeHtml(displayUid) + "</code>\n" +
+   "KEY: <code>" + escapeHtml(activeKey) + "</code>\n" +
    "Gmail: <code>" + escapeHtml(email) + "</code>\n" +
    "Nội dung:\n" + escapeHtml(content) + "\n" +
    new Date().toLocaleString("vi-VN");
@@ -1679,19 +858,10 @@ async function submitBugReport(){
  const movieSearch = $("movieSearch");
  if(movieSearch) movieSearch.addEventListener("input", renderMovies);
 
- if(localStorage.getItem("xmo_activated") !== "1"){
-  $("keyScreen").classList.remove("hidden");
-  $("authScreen").classList.add("hidden");
-  $("appScreen").classList.add("hidden");
-  return;
- }
-
- $("keyScreen").classList.add("hidden");
-
- if(getToken() && getMyUid()){
+ if(localStorage.getItem("xmo_activated") === "1"){
   enterApp();
  }else{
-  $("authScreen").classList.remove("hidden");
+  $("keyScreen").classList.remove("hidden");
   $("appScreen").classList.add("hidden");
  }
 })();
