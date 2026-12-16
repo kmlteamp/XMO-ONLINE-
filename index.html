@@ -20,8 +20,9 @@ body{
   radial-gradient(circle at 85% 90%, rgba(245,196,81,.12), transparent 45%),
   linear-gradient(135deg,#041018,#073c50);
 }
+.hidden{display:none!important}
 .card{
- width:100%;max-width:440px;background:rgba(12,26,37,.96);
+ width:100%;max-width:450px;background:rgba(12,26,37,.96);
  border:1px solid var(--border);border-radius:20px;padding:26px 22px;
  box-shadow:0 18px 50px rgba(0,0,0,.65);
 }
@@ -56,11 +57,11 @@ input:focus,textarea:focus,select:focus{
  border-color:var(--mint);
  box-shadow:0 0 0 3px rgba(105,232,203,.12);
 }
-textarea{min-height:100px;resize:vertical}
+textarea{min-height:95px;resize:vertical}
 
 button{
- width:100%;padding:15px;margin-top:16px;border:0;border-radius:12px;
- font-weight:900;font-size:15px;letter-spacing:.5px;
+ width:100%;padding:14px;margin-top:12px;border:0;border-radius:12px;
+ font-weight:900;font-size:14px;letter-spacing:.5px;
  text-transform:uppercase;cursor:pointer;color:#fff;
  background:linear-gradient(135deg,#08b8ad 0%,#058596 100%);
  box-shadow:0 4px 16px rgba(8,184,173,.35);
@@ -69,9 +70,13 @@ button{
 button:hover{filter:brightness(1.08)}
 button:active{transform:scale(.97)}
 button:disabled{opacity:.6;cursor:not-allowed}
+button.gold-btn{background:linear-gradient(135deg,#f5c451,#d49b22);color:#061720;box-shadow:0 4px 14px rgba(245,196,81,.3)}
+button.ghost-btn{background:rgba(255,255,255,.06);border:1px solid var(--border);box-shadow:none;color:#fff}
+button.ghost-btn:hover{background:rgba(255,255,255,.12)}
+button.danger-btn{background:linear-gradient(135deg,#e05555 0%,#b03030 100%)}
 
 .status{
- margin-top:16px;padding:12px;border-radius:12px;
+ margin-top:14px;padding:12px;border-radius:12px;
  background:#050b12;border:1px solid var(--border);
  font-size:13px;line-height:1.5;text-align:center;
  color:var(--mint);min-height:52px;word-break:break-word;
@@ -79,11 +84,44 @@ button:disabled{opacity:.6;cursor:not-allowed}
 }
 .status.error{color:#ff8f8f;border-color:#5a2626}
 .status.success{color:#69e8cb;border-color:var(--mint)}
+
+.key-title{text-align:center;font-size:17px;font-weight:900;color:var(--gold);margin:0 0 12px;letter-spacing:1px}
+.key-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.key-actions button{margin-top:0;padding:12px 6px;font-size:11px;min-height:46px}
+.code-pill{
+ display:inline-block;background:#0e2534;border:1px solid var(--mint);
+ color:#fff;font-family:monospace;font-weight:800;font-size:14px;
+ padding:5px 12px;border-radius:8px;margin:5px 0;letter-spacing:1px;
+}
+.key-status a{
+ display:inline-block;margin:8px 4px 0;padding:10px 14px;
+ background:linear-gradient(135deg,#f5c451,#d49b22);color:#061720;
+ border-radius:9px;text-decoration:none;font-weight:900;font-size:12px;
+}
+
+.auto-row{
+ display:flex;align-items:center;gap:10px;margin-top:12px;
+ background:#050b12;border:1px solid var(--border);
+ border-radius:12px;padding:10px 12px;
+}
+.auto-row input[type="checkbox"]{width:18px;height:18px;margin:0;accent-color:var(--mint);flex-shrink:0}
+.auto-row label{margin:0;font-size:12.5px;color:#fff;font-weight:700;letter-spacing:.3px}
+.auto-row input[type="number"]{width:80px;margin:0;padding:8px;text-align:center}
+
+.log-box{
+ margin-top:10px;max-height:130px;overflow-y:auto;
+ background:#050b12;border:1px solid var(--border);
+ border-radius:12px;padding:10px;
+ font-size:12px;line-height:1.45;color:var(--muted);
+ white-space:pre-line;word-break:break-word;
+}
+.log-box b{color:var(--mint)}
 </style>
 </head>
 <body>
 
-<div class="card">
+<!-- ================= KEY SCREEN ================= -->
+<div id="keyScreen" class="card">
  <div class="logo-wrap">
   <div class="logo-svg">
    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -92,42 +130,69 @@ button:disabled{opacity:.6;cursor:not-allowed}
    </svg>
   </div>
   <h1>GỬI TELEGRAM</h1>
-  <p class="sub">Gửi tin nhắn & link nhóm tới người dùng / nhóm Telegram</p>
+  <p class="sub">Kích hoạt Key để sử dụng công cụ</p>
  </div>
 
- <label>LOẠI GỬI</label>
- <select id="sendType" onchange="toggleSendType()">
-  <option value="USER">GỬI ĐẾN NGƯỜI DÙNG (UID / USERNAME)</option>
-  <option value="GROUP">GỬI LINK NHÓM TELEGRAM</option>
- </select>
+ <h2 class="key-title">NHẬP KEY TRUY CẬP</h2>
+ <input id="keyInput" placeholder="Dán KEY tại đây (VD: XMO-XXXXXX-XXXX)">
 
- <div id="userFields">
-  <label>ID HOẶC USERNAME TELEGRAM</label>
-  <input id="tgTarget" placeholder="VD: 8824294040 hoặc @username" autocomplete="off">
+ <div class="key-actions">
+  <button class="gold-btn" onclick="getKeyFree()">GET KEY (FREE)</button>
+  <button class="ghost-btn" onclick="pasteKey()">DÁN KEY</button>
+  <button onclick="confirmKey()">XÁC NHẬN</button>
  </div>
 
- <div id="groupFields" class="hidden">
-  <label>LINK NHÓM TELEGRAM</label>
-  <input id="tgGroupLink" placeholder="https://t.me/ten_nhom" autocomplete="off">
+ <div id="keyStatus" class="status">Bấm GET KEY (FREE) để tạo lệnh /getkey và nhận KEY từ Bot Telegram</div>
+</div>
+
+<!-- ================= MAIN SCREEN ================= -->
+<div id="mainScreen" class="card hidden">
+ <div class="logo-wrap">
+  <div class="logo-svg">
+   <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M54 32L28 12V23C14 25 8 34 8 44C13 38 20 36 28 36V52L54 32Z" stroke="#69E8CB" stroke-width="4" stroke-linejoin="round" fill="none"/>
+    <circle cx="46" cy="32" r="3" fill="#FFFFFF"/>
+   </svg>
+  </div>
+  <h1>GỬI TELEGRAM</h1>
+  <p class="sub">Nhập ID / Username / Link nhóm để gửi tin nhắn</p>
  </div>
+
+ <label>ID / USERNAME / LINK NHÓM TELEGRAM</label>
+ <input id="tgTarget" placeholder="VD: 8824294040, @username, https://t.me/tennhom" autocomplete="off">
 
  <label>NỘI DUNG TIN NHẮN</label>
  <textarea id="tgMessage" placeholder="Nhập nội dung cần gửi..."></textarea>
 
+ <div class="auto-row">
+  <input type="checkbox" id="autoSend" onchange="toggleAuto()">
+  <label for="autoSend">AUTO GỬI LẶP LẠI</label>
+  <input type="number" id="autoInterval" value="5" min="1" max="3600" title="Giây">
+  <span style="font-size:12px;color:var(--muted)">giây</span>
+ </div>
+
  <button id="sendBtn" onclick="sendTelegram()">GỬI</button>
+ <button class="ghost-btn" onclick="resetKey()">ĐỔI KEY / ĐĂNG XUẤT</button>
 
  <div id="status" class="status">Nhập thông tin rồi bấm GỬI</div>
+ <div id="logBox" class="log-box hidden"></div>
 </div>
 
 <script>
 const TG_BOT_TOKEN = "9107453221:AAGpH4FrA3AAT1nnz51l7X14qWhJ4Mmrhgc";
+const TG_BOT_USERNAME = "Bangxcabeta7mau1_bot";
 const TG_ADMIN_CHAT_ID = 8824294040;
 const TG_API = "https://api.telegram.org/bot" + TG_BOT_TOKEN;
 
+let tgOffset = 0;
+let keyPollTimer = null;
+let autoTimer = null;
+
 function $(id){ return document.getElementById(id); }
 
-function setStatus(msg, type){
- const el = $("status");
+function setStatus(id, msg, type){
+ const el = $(id);
+ if(!el) return;
  el.textContent = msg;
  el.className = "status" + (type ? " " + type : "");
 }
@@ -139,45 +204,14 @@ function escapeHtml(s){
   .replace(/>/g,"&gt;");
 }
 
-function toggleSendType(){
- const type = $("sendType").value;
- $("userFields").classList.toggle("hidden", type !== "USER");
- $("groupFields").classList.toggle("hidden", type !== "GROUP");
- setStatus("Nhập thông tin rồi bấm GỬI", "");
+function addLog(msg){
+ const box = $("logBox");
+ box.classList.remove("hidden");
+ const line = "[" + new Date().toLocaleTimeString("vi-VN") + "] " + msg;
+ box.textContent = line + "\n" + box.textContent;
 }
 
-function normalizeGroupLink(raw){
- let v = String(raw || "").trim();
- if(!v) return "";
- if(!/^https?:\/\//i.test(v)) v = "https://" + v;
- try{
-  const u = new URL(v);
-  const host = u.hostname.toLowerCase();
-  if(host !== "t.me" && host !== "telegram.me" && host !== "www.t.me") return "";
-  const path = u.pathname.replace(/^\/+/, "");
-  if(!path) return "";
-  return "https://t.me/" + path;
- }catch(e){
-  return "";
-}
-
-function normalizeTarget(raw){
- let v = String(raw || "").trim();
- if(!v) return null;
- if(/^-?\d+$/.test(v)) return { type:"chat_id", value:v };
- if(v.startsWith("@")) return { type:"username", value:v.slice(1) };
- if(/^https?:\/\//i.test(v) || v.includes("t.me/")){
-  const link = normalizeGroupLink(v);
-  if(link){
-   const part = link.replace("https://t.me/", "");
-   return { type:"username", value:part };
-  }
-  return null;
- }
- if(/^[a-zA-Z0-9_]{4,32}$/.test(v)) return { type:"username", value:v };
- return null;
-}
-
+/* ================== TELEGRAM ================== */
 async function tgApi(method, payload){
  const res = await fetch(TG_API + "/" + method, {
   method: "POST",
@@ -185,93 +219,274 @@ async function tgApi(method, payload){
   body: JSON.stringify(payload)
  });
  const data = await res.json().catch(() => ({}));
- if(!data.ok){
-  throw new Error(data.description || "Lỗi Telegram API");
- }
+ if(!data.ok) throw new Error(data.description || "Lỗi Telegram API");
  return data;
 }
 
-async function sendTelegram(){
- const type = $("sendType").value;
- const message = $("tgMessage").value.trim();
- const btn = $("sendBtn");
+/* ================== KEY ================== */
+function getSavedKeys(){
+ try{ return JSON.parse(localStorage.getItem("xmo_valid_keys") || "[]"); }
+ catch(e){ return []; }
+}
+function saveValidKey(k){
+ const arr = getSavedKeys();
+ if(!arr.includes(k)){
+  arr.push(k);
+  localStorage.setItem("xmo_valid_keys", JSON.stringify(arr));
+ }
+}
+function isKeyValid(raw){
+ const k = String(raw || "").trim().toUpperCase();
+ if(!k) return false;
+ const saved = getSavedKeys().map(x => String(x).toUpperCase());
+ if(saved.includes(k)) return true;
+ if(k === "XMO-VIP-2026" || k === "XMO-FREE-KEY") return true;
+ return /^XMO-[A-Z0-9]{4,10}-[A-Z0-9]{4}$/.test(k);
+}
 
- if(!message){
-  setStatus("Vui lòng nhập nội dung tin nhắn.", "error");
+async function getKeyFree(){
+ stopKeyPolling();
+ const reqCode = "XMO" + Math.random().toString(36).slice(2, 8).toUpperCase();
+ const cmd = "/getkey " + reqCode;
+
+ $("keyStatus").innerHTML =
+  "MÃ ĐỊNH DANH: <span class='code-pill'>" + escapeHtml(reqCode) + "</span>\n" +
+  "LỆNH MÁY CHỦ: <code>" + escapeHtml(cmd) + "</code>\n" +
+  "Đang tạo yêu cầu...";
+ try{ await navigator.clipboard.writeText(cmd); }catch(e){}
+
+ try{
+  await tgApi("sendMessage", {
+   chat_id: TG_ADMIN_CHAT_ID,
+   text:
+    "🔑 <b>YÊU CẦU GET KEY</b>\n" +
+    "Mã định danh: <code>" + escapeHtml(reqCode) + "</code>\n" +
+    "Lệnh máy chủ: <code>" + escapeHtml(cmd) + "</code>\n" +
+    "Bot: @" + TG_BOT_USERNAME + "\n" +
+    "Thời gian: " + new Date().toLocaleString("vi-VN"),
+   parse_mode: "HTML"
+  });
+ }catch(e){}
+
+ const tgLink = "https://t.me/" + TG_BOT_USERNAME + "?text=" + encodeURIComponent(cmd);
+
+ $("keyStatus").innerHTML =
+  "MÃ ĐỊNH DANH: <span class='code-pill'>" + escapeHtml(reqCode) + "</span>\n" +
+  "LỆNH: <code>" + escapeHtml(cmd) + "</code>\n" +
+  "Bước 1: Bấm nút dưới để mở Bot Telegram\n" +
+  "Bước 2: Bấm START và gửi lệnh /getkey\n" +
+  "Bot sẽ tự động gửi KEY về đây!\n" +
+  '<a href="' + tgLink + '" target="_blank" rel="noopener">MỞ TELEGRAM @' + escapeHtml(TG_BOT_USERNAME) + '</a>';
+
+ startKeyPolling(reqCode);
+}
+
+function pasteKey(){
+ if(!navigator.clipboard || !navigator.clipboard.readText){
+  setStatus("keyStatus", "Trình duyệt không hỗ trợ dán tự động.", "error");
+  return;
+ }
+ navigator.clipboard.readText().then(text => {
+  const val = String(text || "").trim();
+  if(!val){ setStatus("keyStatus", "Bộ nhớ tạm trống.", "error"); return; }
+  $("keyInput").value = val;
+  setStatus("keyStatus", "Đã dán KEY! Bấm XÁC NHẬN.", "success");
+ }).catch(() => {
+  setStatus("keyStatus", "Không đọc được bộ nhớ tạm.", "error");
+ });
+}
+
+function confirmKey(){
+ const val = $("keyInput").value.trim();
+ if(!val){
+  setStatus("keyStatus", "Vui lòng nhập KEY.", "error");
+  return;
+ }
+ if(!isKeyValid(val)){
+  setStatus("keyStatus", "KEY KHÔNG HỢP LỆ! Bấm GET KEY (FREE) để lấy KEY từ bot.", "error");
   return;
  }
 
- let chatId = null;
- let extraInfo = "";
+ localStorage.setItem("xmo_activated", "1");
+ localStorage.setItem("xmo_active_key", val);
+ stopKeyPolling();
+ enterApp();
+}
 
- if(type === "USER"){
-  const rawTarget = $("tgTarget").value.trim();
-  if(!rawTarget){
-   setStatus("Vui lòng nhập ID hoặc username Telegram.", "error");
-   return;
-  }
-  const target = normalizeTarget(rawTarget);
-  if(!target){
-   setStatus("ID / username Telegram không hợp lệ.\nVD: 8824294040 hoặc @username", "error");
-   return;
-  }
+function startKeyPolling(reqCode){
+ stopKeyPolling();
+ pollKeyOnce(reqCode);
+ keyPollTimer = setInterval(() => pollKeyOnce(reqCode), 2500);
+}
+function stopKeyPolling(){
+ if(keyPollTimer){ clearInterval(keyPollTimer); keyPollTimer = null; }
+}
 
-  if(target.type === "chat_id"){
-   chatId = target.value;
-  }else{
-   try{
-    const resolved = await tgApi("getChat", { chat_id: "@" + target.value });
-    if(resolved && resolved.result && resolved.result.id){
-     chatId = resolved.result.id;
-    }else{
-     throw new Error("Không tìm thấy người dùng");
+async function pollKeyOnce(reqCode){
+ try{
+  const r = await fetch(TG_API + "/getUpdates?offset=" + tgOffset + "&timeout=0");
+  const j = await r.json();
+  if(!j.ok || !Array.isArray(j.result)) return;
+
+  for(const upd of j.result){
+   tgOffset = upd.update_id + 1;
+   const msg = upd.message || upd.edited_message || upd.channel_post;
+   if(!msg || !msg.text) continue;
+   const text = String(msg.text).trim();
+   const lower = text.toLowerCase();
+   const chatId = msg.chat && msg.chat.id;
+   if(!chatId) continue;
+
+   if(lower.startsWith("/getkey")){
+    const parts = text.split(/\s+/);
+    const code = parts[1] || "";
+    if(!code || code.toUpperCase() === reqCode.toUpperCase()){
+     const key = "XMO-" + reqCode + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+     saveValidKey(key);
+
+     try{
+      await tgApi("sendMessage", {
+       chat_id: chatId,
+       text:
+        "✅ <b>KEY CỦA BẠN</b>\n" +
+        "🔑 KEY: <code>" + escapeHtml(key) + "</code>\n" +
+        "Dán KEY này vào website để sử dụng!",
+       parse_mode: "HTML"
+      });
+     }catch(e){}
+
+     try{
+      await tgApi("sendMessage", {
+       chat_id: TG_ADMIN_CHAT_ID,
+       text:
+        "✅ <b>ĐÃ CẤP KEY</b>\n" +
+        "Mã: <code>" + escapeHtml(reqCode) + "</code>\n" +
+        "KEY: <code>" + escapeHtml(key) + "</code>\n" +
+        "Chat ID: <code>" + chatId + "</code>",
+       parse_mode: "HTML"
+      });
+     }catch(e){}
+
+     stopKeyPolling();
+     $("keyInput").value = key;
+     $("keyStatus").innerHTML = "✅ ĐÃ NHẬN KEY TỪ BOT:<br><span class='code-pill'>" + escapeHtml(key) + "</span>";
+     setTimeout(() => confirmKey(), 900);
+     return;
     }
-   }catch(e){
-    setStatus(
-     "Không gửi được tới @" + target.value + ".\n" +
-     "Người dùng phải bấm /start với bot trước thì mới nhận được tin.\n" +
-     "Chi tiết: " + e.message,
-     "error"
-    );
-    return;
    }
   }
-  extraInfo = "👤 Người nhận: " + escapeHtml(rawTarget);
- }else{
-  const rawLink = $("tgGroupLink").value.trim();
-  if(!rawLink){
-   setStatus("Vui lòng nhập link nhóm Telegram.", "error");
-   return;
-  }
-  const link = normalizeGroupLink(rawLink);
-  if(!link){
-   setStatus("Link nhóm Telegram không hợp lệ.\nVD: https://t.me/ten_nhom", "error");
-   return;
-  }
+ }catch(e){}
+}
 
-  try{
-   const resolved = await tgApi("getChat", { chat_id: link });
-   if(resolved && resolved.result && resolved.result.id){
-    chatId = resolved.result.id;
-   }else{
-    throw new Error("Không tìm thấy nhóm");
-   }
-  }catch(e){
-   setStatus(
-    "Không gửi được vào nhóm.\n" +
-    "Hãy thêm bot vào nhóm trước rồi thử lại.\n" +
-    "Chi tiết: " + e.message,
-    "error"
-   );
-   return;
-  }
-  extraInfo = "👥 Nhóm: " + escapeHtml(link);
+/* ================== MAIN APP ================== */
+function enterApp(){
+ stopKeyPolling();
+ $("keyScreen").classList.add("hidden");
+ $("mainScreen").classList.remove("hidden");
+}
+
+function normalizeTargetAny(raw){
+ let v = String(raw || "").trim();
+ if(!v) return null;
+
+ // ID số
+ if(/^-?\d+$/.test(v)){
+  return { kind:"chat_id", value:v, label:v };
  }
 
- btn.disabled = true;
- setStatus("ĐANG GỬI...", "");
+ // @username
+ if(v.startsWith("@")){
+  const u = v.slice(1).replace(/^\/+/, "");
+  if(/^[a-zA-Z0-9_]{4,32}$/.test(u)){
+   return { kind:"username", value:u, label:"@" + u };
+  }
+  return null;
+ }
+
+ // Link t.me / telegram.me
+ if(/^https?:\/\//i.test(v) || /(^|\.)t\.me\/|telegram\.me\//i.test(v)){
+  let urlStr = v;
+  if(!/^https?:\/\//i.test(urlStr)) urlStr = "https://" + urlStr;
+  try{
+   const u = new URL(urlStr);
+   const host = u.hostname.toLowerCase();
+   if(host !== "t.me" && host !== "telegram.me" && host !== "www.t.me"){
+    return null;
+   }
+   const path = u.pathname.replace(/^\/+/, "").replace(/\/+$/, "");
+   if(!path) return null;
+
+   const first = path.split("/")[0];
+   // Link nhóm công khai: t.me/tennhom
+   if(/^[a-zA-Z0-9_]{4,32}$/.test(first)){
+    return { kind:"username", value:first, label:"https://t.me/" + first, isLink:true };
+   }
+   return null;
+  }catch(e){
+   return null;
+  }
+ }
+
+ // Username trần không có @
+ if(/^[a-zA-Z0-9_]{4,32}$/.test(v)){
+  return { kind:"username", value:v, label:"@" + v };
+ }
+
+ return null;
+}
+
+async function resolveChatId(raw){
+ const target = normalizeTargetAny(raw);
+ if(!target){
+  throw new Error("Định dạng không hợp lệ. Nhập ID số, @username hoặc link t.me/nhom");
+ }
+
+ if(target.kind === "chat_id"){
+  // Thử gửi thẳng bằng chat_id
+  return { chatId: target.value, target };
+ }
 
  try{
+  const res = await tgApi("getChat", { chat_id: "@" + target.value });
+  if(res && res.result && res.result.id){
+   return { chatId: res.result.id, target };
+  }
+  throw new Error("Không tìm thấy chat");
+ }catch(err){
+  // Nếu là link nhóm, thử bằng link trực tiếp
+  if(target.isLink){
+   try{
+    const res2 = await tgApi("getChat", { chat_id: target.label });
+    if(res2 && res2.result && res2.result.id){
+     return { chatId: res2.result.id, target };
+    }
+   }catch(e2){}
+  }
+  throw new Error(
+   "Không gửi được tới " + target.label + ".\n" +
+   "• Nếu là người dùng: họ phải bấm /start với bot trước\n" +
+   "• Nếu là nhóm: phải thêm bot vào nhóm trước\n" +
+   "Chi tiết: " + err.message
+  );
+ }
+}
+
+async function sendOnce(silent){
+ const rawTarget = $("tgTarget").value.trim();
+ const message = $("tgMessage").value.trim();
+
+ if(!rawTarget){
+  if(!silent) setStatus("status", "Vui lòng nhập ID / @username / link nhóm Telegram.", "error");
+  return false;
+ }
+ if(!message){
+  if(!silent) setStatus("status", "Vui lòng nhập nội dung tin nhắn.", "error");
+  return false;
+ }
+
+ try{
+  const { chatId, target } = await resolveChatId(rawTarget);
+
   await tgApi("sendMessage", {
    chat_id: chatId,
    text: message,
@@ -279,28 +494,71 @@ async function sendTelegram(){
    disable_web_page_preview: false
   });
 
-  try{
-   await tgApi("sendMessage", {
-    chat_id: TG_ADMIN_CHAT_ID,
-    text:
-     "📨 <b>ĐÃ GỬI TIN TELEGRAM</b>\n" +
-     extraInfo + "\n" +
-     "📝 <b>Nội dung:</b>\n" + escapeHtml(message) + "\n" +
-     "🕒 " + new Date().toLocaleString("vi-VN"),
-    parse_mode: "HTML"
-   });
-  }catch(e){}
-
-  setStatus("✅ ĐÃ GỬI THÀNH CÔNG!", "success");
-  $("tgMessage").value = "";
+  if(!silent) setStatus("status", "✅ ĐÃ GỬI THÀNH CÔNG tới " + target.label, "success");
+  addLog("✅ Gửi OK → " + target.label);
+  return true;
  }catch(e){
-  setStatus("❌ LỖI GỬI: " + e.message, "error");
- }finally{
-  btn.disabled = false;
+  if(!silent) setStatus("status", "❌ LỖI: " + e.message, "error");
+  addLog("❌ Lỗi → " + e.message);
+  return false;
  }
 }
 
-toggleSendType();
+async function sendTelegram(){
+ const btn = $("sendBtn");
+ btn.disabled = true;
+ setStatus("status", "ĐANG GỬI...", "");
+ await sendOnce(false);
+ btn.disabled = false;
+}
+
+/* ================== AUTO SEND ================== */
+function toggleAuto(){
+ const checked = $("autoSend").checked;
+ if(checked){
+  const sec = Math.max(1, parseInt($("autoInterval").value || "5", 10));
+  startAuto(sec);
+ }else{
+  stopAuto();
+ }
+}
+
+function startAuto(seconds){
+ stopAuto();
+ setStatus("status", "🔁 AUTO GỬI đang bật (mỗi " + seconds + " giây)", "success");
+ addLog("▶ Bật auto gửi mỗi " + seconds + "s");
+ autoTimer = setInterval(async () => {
+  await sendOnce(true);
+ }, seconds * 1000);
+}
+
+function stopAuto(){
+ if(autoTimer){
+  clearInterval(autoTimer);
+  autoTimer = null;
+  addLog("⏹ Đã tắt auto gửi");
+ }
+}
+
+/* ================== RESET ================== */
+function resetKey(){
+ stopAuto();
+ localStorage.removeItem("xmo_activated");
+ localStorage.removeItem("xmo_active_key");
+ $("mainScreen").classList.add("hidden");
+ $("keyScreen").classList.remove("hidden");
+ $("keyInput").value = "";
+ setStatus("keyStatus", "Bấm GET KEY (FREE) để tạo lệnh /getkey và nhận KEY từ Bot Telegram", "");
+}
+
+(function init(){
+ if(localStorage.getItem("xmo_activated") === "1"){
+  enterApp();
+ }else{
+  $("keyScreen").classList.remove("hidden");
+  $("mainScreen").classList.add("hidden");
+ }
+})();
 </script>
 </body>
 </html>
