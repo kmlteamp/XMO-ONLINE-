@@ -3,868 +3,304 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>X-MO PHIM</title>
+<title>GỬI TELEGRAM</title>
 <style>
 *{box-sizing:border-box}
 :root{
- --bg:#050b12;--panel:#0c1a25;--panel2:#102230;--border:#1e3d52;
+ --bg:#050b12;--panel:#0c1a25;--border:#1e3d52;
  --accent:#08b8ad;--mint:#69e8cb;--gold:#f5c451;--text:#ffffff;--muted:#9fc0cc;--danger:#d64545;
 }
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.hidden{display:none!important}
-button{
- cursor:pointer;font-weight:700;border:0;border-radius:12px;
- padding:12px 16px;font-size:14px;letter-spacing:.3px;
- background:linear-gradient(135deg,#08b8ad 0%,#058596 100%);
- color:#fff;box-shadow:0 4px 14px rgba(8,184,173,.25);
- transition:transform .15s ease, box-shadow .2s ease, filter .2s ease;
-}
-button:hover{filter:brightness(1.08);box-shadow:0 6px 20px rgba(105,232,203,.35)}
-button:active{transform:scale(.97)}
-button.primary-btn{width:100%;padding:14px;font-size:15px;text-transform:uppercase}
-button.gold-btn{background:linear-gradient(135deg,#f5c451,#d49b22);color:#061720;box-shadow:0 4px 14px rgba(245,196,81,.3);width:100%}
-button.danger-btn{background:linear-gradient(135deg,#e05555 0%,#b03030 100%);width:100%;box-shadow:0 4px 14px rgba(214,69,69,.3)}
-button.ghost-btn{background:rgba(255,255,255,.06);border:1px solid var(--border);box-shadow:none;width:100%}
-button.ghost-btn:hover{background:rgba(255,255,255,.12)}
-input,textarea,select{
- width:100%;padding:12px 13px;margin:6px 0;
- background:#050b12;color:#fff;border:1px solid var(--border);border-radius:10px;
- font-family:inherit;font-size:14px;outline:none;
- transition:border-color .2s, box-shadow .2s;
-}
-input:focus,textarea:focus,select:focus{border-color:var(--mint);box-shadow:0 0 0 3px rgba(105,232,203,.12)}
-textarea{min-height:90px;resize:vertical}
-
-.logo-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
-.logo-svg{
- width:78px;height:78px;border-radius:20px;
- background:linear-gradient(135deg,#073c50,#08b8ad);
- display:flex;align-items:center;justify-content:center;
- box-shadow:0 0 26px rgba(8,184,173,.5), inset 0 0 12px rgba(255,255,255,.1);
- border:2px solid rgba(105,232,203,.65);
-}
-.logo-svg svg{width:46px;height:46px}
-.brand-title{
- margin:0;font-size:25px;font-weight:900;letter-spacing:1.5px;
- background:linear-gradient(90deg,#69e8cb,#ffffff,#f5c451);
- -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.brand-sub{margin:0;color:var(--muted);font-size:13px;letter-spacing:.5px}
-
-/* KEY SCREEN */
-#keyScreen{
- min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:'Segoe UI',Arial,sans-serif;-webkit-font-smoothing:antialiased;
+ display:flex;align-items:center;justify-content:center;padding:20px;
  background:
-  radial-gradient(circle at 20% 10%, rgba(245,196,81,.18), transparent 45%),
-  radial-gradient(circle at 85% 90%, rgba(8,184,173,.2), transparent 45%),
+  radial-gradient(circle at 20% 10%, rgba(8,184,173,.2), transparent 45%),
+  radial-gradient(circle at 85% 90%, rgba(245,196,81,.12), transparent 45%),
   linear-gradient(135deg,#041018,#073c50);
 }
-.key-box{
- width:100%;max-width:430px;background:rgba(12,26,37,.96);
+.card{
+ width:100%;max-width:440px;background:rgba(12,26,37,.96);
  border:1px solid var(--border);border-radius:20px;padding:26px 22px;
  box-shadow:0 18px 50px rgba(0,0,0,.65);
 }
-.key-box .logo-wrap{margin-bottom:18px}
-.key-title{text-align:center;font-size:18px;font-weight:900;color:var(--gold);margin:0 0 14px;letter-spacing:1px}
-.key-input-wrap{position:relative}
-.key-input-wrap input{padding-right:44px;font-family:monospace;letter-spacing:.5px}
-.key-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
-.key-actions button{padding:12px 6px;font-size:11px;border-radius:10px;min-height:46px}
-.key-status{
- font-size:12.5px;color:var(--mint);margin-top:14px;line-height:1.55;
- text-align:center;white-space:pre-line;background:#050b12;
- border:1px solid var(--border);border-radius:12px;padding:12px;
- min-height:68px;word-break:break-word;
-}
-.key-status a{
- display:inline-block;margin:8px 4px 0;padding:10px 14px;
- background:linear-gradient(135deg,#f5c451,#d49b22);color:#061720;
- border-radius:9px;text-decoration:none;font-weight:900;font-size:12px;
-}
-.code-pill{
- display:inline-block;background:#0e2534;border:1px solid var(--mint);
- color:#fff;font-family:monospace;font-weight:800;font-size:14px;
- padding:5px 12px;border-radius:8px;margin:5px 0;letter-spacing:1px;
-}
-
-#appScreen{display:flex;flex-direction:column;min-height:100vh}
-.app-header{
- display:flex;align-items:center;gap:12px;padding:13px 16px;
- background:linear-gradient(135deg,#073c50,#087e83);
- border-bottom:1px solid var(--border);box-shadow:0 4px 16px rgba(0,0,0,.45);
- position:sticky;top:0;z-index:4;
-}
-.header-logo{
- width:44px;height:44px;border-radius:12px;flex-shrink:0;
+.logo-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:18px}
+.logo-svg{
+ width:76px;height:76px;border-radius:20px;
  background:linear-gradient(135deg,#073c50,#08b8ad);
  display:flex;align-items:center;justify-content:center;
- border:1.5px solid rgba(105,232,203,.6);box-shadow:0 0 14px rgba(8,184,173,.4);
- overflow:hidden;
+ box-shadow:0 0 26px rgba(8,184,173,.5);
+ border:2px solid rgba(105,232,203,.65);
 }
-.header-logo svg{width:26px;height:26px}
-.header-info{flex:1;min-width:0}
-.header-name{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.header-uid{font-size:11px;color:var(--mint);font-family:monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.app-body{flex:1;padding:14px;overflow-y:auto;padding-bottom:84px}
-
-.hero-banner{
- position:relative;border-radius:16px;overflow:hidden;margin-bottom:16px;
- border:1px solid var(--border);background:#081520;min-height:170px;
- display:flex;align-items:flex-end;padding:16px;
+.logo-svg svg{width:44px;height:44px}
+h1{
+ margin:0;font-size:23px;font-weight:900;letter-spacing:1.2px;
+ background:linear-gradient(90deg,#69e8cb,#ffffff,#f5c451);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
-.hero-content{position:relative;z-index:2;max-width:85%}
-.hero-tag{
- display:inline-block;background:linear-gradient(135deg,#f5c451,#d49b22);
- color:#061720;font-weight:900;font-size:11px;padding:4px 10px;border-radius:20px;margin-bottom:6px;
+.sub{margin:0;color:var(--muted);font-size:13px;text-align:center}
+
+label{
+ display:block;font-size:12px;font-weight:700;color:var(--muted);
+ margin:12px 0 6px;letter-spacing:1px;
 }
-.hero-title{margin:0 0 4px;font-size:20px;font-weight:900;text-shadow:0 2px 8px #000}
-.hero-desc{margin:0 0 10px;font-size:12px;color:#d8e9f0;line-height:1.35}
-
-.search-box{display:flex;gap:8px;margin-bottom:12px}
-.search-box input{flex:1;margin:0}
-.search-box button{padding:12px 18px;border-radius:10px}
-
-.cat-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:8px;scrollbar-width:none}
-.cat-row::-webkit-scrollbar{display:none}
-.cat-chip{
- white-space:nowrap;padding:8px 14px;border-radius:20px;font-size:12px;font-weight:700;
- background:var(--panel);color:var(--muted);border:1px solid var(--border);box-shadow:none;
+input,textarea,select{
+ width:100%;padding:13px 14px;
+ background:#050b12;color:#fff;
+ border:1px solid var(--border);border-radius:12px;
+ font-family:inherit;font-size:14px;outline:none;
+ transition:border-color .2s, box-shadow .2s;
 }
-.cat-chip.active{background:linear-gradient(135deg,#08b8ad,#058596);color:#fff;border-color:var(--mint)}
-
-.section-title{font-size:13px;color:var(--mint);letter-spacing:1px;font-weight:800;margin:14px 0 10px;display:flex;justify-content:space-between;align-items:center}
-
-.movie-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.movie-card{
- background:var(--panel);border:1px solid var(--border);border-radius:14px;
- overflow:hidden;transition:transform .2s, border-color .2s;display:flex;flex-direction:column;
+input:focus,textarea:focus,select:focus{
+ border-color:var(--mint);
+ box-shadow:0 0 0 3px rgba(105,232,203,.12);
 }
-.movie-card:hover{transform:translateY(-3px);border-color:var(--mint)}
-.movie-poster{position:relative;width:100%;aspect-ratio:2/3;background:#081520;overflow:hidden}
-.movie-poster img{width:100%;height:100%;object-fit:cover;display:block}
-.badge-hd{
- position:absolute;top:8px;left:8px;background:rgba(0,0,0,.75);
- color:var(--gold);font-size:10px;font-weight:800;padding:3px 7px;border-radius:6px;border:1px solid rgba(245,196,81,.4);
+textarea{min-height:100px;resize:vertical}
+
+button{
+ width:100%;padding:15px;margin-top:16px;border:0;border-radius:12px;
+ font-weight:900;font-size:15px;letter-spacing:.5px;
+ text-transform:uppercase;cursor:pointer;color:#fff;
+ background:linear-gradient(135deg,#08b8ad 0%,#058596 100%);
+ box-shadow:0 4px 16px rgba(8,184,173,.35);
+ transition:transform .15s ease, filter .2s ease;
 }
-.badge-view{
- position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.75);
- color:#fff;font-size:10px;font-weight:700;padding:3px 7px;border-radius:6px;
+button:hover{filter:brightness(1.08)}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.6;cursor:not-allowed}
+
+.status{
+ margin-top:16px;padding:12px;border-radius:12px;
+ background:#050b12;border:1px solid var(--border);
+ font-size:13px;line-height:1.5;text-align:center;
+ color:var(--mint);min-height:52px;word-break:break-word;
+ white-space:pre-line;
 }
-.movie-info{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}
-.movie-title{font-size:13px;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.movie-sub{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.movie-card button{margin-top:6px;padding:9px;font-size:12px;border-radius:9px;text-transform:uppercase}
-
-.setting-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:13px}
-.setting-card .label{font-size:11px;color:var(--muted);margin-bottom:7px;letter-spacing:1.2px;font-weight:700}
-.setting-card .value{font-weight:800;margin-bottom:10px;font-size:15px}
-.setting-card .uid-value{
- font-family:monospace;color:var(--mint);font-weight:800;font-size:15px;
- background:#050b12;padding:12px;border-radius:10px;
- border:1px dashed rgba(105,232,203,.6);margin-bottom:12px;word-break:break-all;
-}
-
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:rgba(5,11,18,.96);border-top:1px solid var(--border);z-index:5}
-.bottom-nav button{flex:1;background:transparent;color:var(--muted);padding:14px 4px;font-size:12px;border-radius:0;box-shadow:none;letter-spacing:.3px;border-top:3px solid transparent}
-.bottom-nav button.active{color:var(--mint);border-top-color:var(--mint);background:linear-gradient(to bottom, rgba(105,232,203,.1), transparent)}
-
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
-.modal-overlay.show{display:flex}
-.modal-box{width:100%;max-width:430px;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:22px;max-height:90vh;overflow:auto;box-shadow:0 18px 50px rgba(0,0,0,.75)}
-.modal-box h3{margin:0 0 16px;color:var(--mint);font-size:18px}
-.modal-btns{display:flex;gap:10px;margin-top:12px}
-.modal-btns button{flex:1}
-.status-msg{font-size:13px;margin-top:12px;color:var(--mint);white-space:pre-line;text-align:center}
-
-#toastContainer{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:100;display:flex;flex-direction:column;gap:8px;width:calc(100% - 32px);max-width:410px;pointer-events:none}
-.toast{background:var(--panel);border:1px solid var(--border);border-left:5px solid var(--accent);border-radius:12px;padding:13px 16px;color:#fff;font-size:14px;line-height:1.35;animation:toastIn .25s ease;pointer-events:auto;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.55)}
-.toast.success{border-left-color:#2ecc71}
-.toast.error{border-left-color:#e74c3c}
-.toast.warn{border-left-color:#f39c12}
-.toast.info{border-left-color:#08b8ad}
-.toast.hide{animation:toastOut .25s ease forwards}
-@keyframes toastIn{from{opacity:0;transform:translateY(-14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes toastOut{to{opacity:0;transform:translateY(-14px) scale(.97)}}
-
-#confirmOverlay{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;padding:16px;z-index:110}
-#confirmOverlay.show{display:flex}
-.confirm-box{width:100%;max-width:350px;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:24px;text-align:center}
-.confirm-box .ctitle{font-size:16px;font-weight:800;color:var(--mint);margin-bottom:10px}
-.confirm-box .msg{font-size:14px;color:#fff;line-height:1.45;margin-bottom:20px;white-space:pre-line}
-.confirm-btns{display:flex;gap:10px}
-.confirm-btns button{flex:1;padding:12px}
-
-#loadingOverlay{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:120}
-#loadingOverlay.show{display:flex}
-.loading-box{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:24px 30px;text-align:center;min-width:210px}
-.spinner{width:40px;height:40px;border:4px solid rgba(105,232,203,.2);border-top-color:var(--mint);border-radius:50%;margin:0 auto 14px;animation:spin 1s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.loading-box .ltext{font-size:13px;color:var(--muted);font-weight:600}
-
-.player-box{width:100%;max-width:760px;background:#040a10;border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.85)}
-.player-video-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#000}
-.player-video-wrap video,.player-video-wrap iframe{width:100%;height:100%;border:0;display:block}
-.player-details{padding:16px}
-.player-title{font-size:18px;font-weight:900;margin:0 0 6px;color:#fff}
-.player-meta{font-size:12px;color:var(--muted);margin-bottom:12px}
-.player-servers{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.player-servers button{padding:8px 14px;font-size:12px;border-radius:8px;background:var(--panel2);border:1px solid var(--border);box-shadow:none}
-.player-servers button.active{background:linear-gradient(135deg,#f5c451,#d49b22);color:#061720;border-color:#f5c451}
-.player-close-row{display:flex;gap:8px;margin-top:8px}
+.status.error{color:#ff8f8f;border-color:#5a2626}
+.status.success{color:#69e8cb;border-color:var(--mint)}
 </style>
 </head>
 <body>
 
-<div id="toastContainer"></div>
-
-<div id="loadingOverlay">
- <div class="loading-box">
-  <div class="spinner"></div>
-  <div class="ltext" id="loadingText">Đang xử lý...</div>
- </div>
-</div>
-
-<div id="confirmOverlay">
- <div class="confirm-box">
-  <div class="ctitle" id="confirmTitle">XÁC NHẬN</div>
-  <div class="msg" id="confirmMsg">Bạn chắc chắn?</div>
-  <div class="confirm-btns">
-   <button id="confirmCancel" class="ghost-btn">HỦY</button>
-   <button id="confirmOk" class="danger-btn">ĐỒNG Ý</button>
-  </div>
- </div>
-</div>
-
-<!-- KEY SCREEN -->
-<div id="keyScreen">
- <div class="key-box">
-  <div class="logo-wrap">
-   <div class="logo-svg">
-    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-     <rect x="8" y="16" width="48" height="32" rx="8" stroke="#69E8CB" stroke-width="4"/>
-     <path d="M26 24L42 32L26 40V24Z" fill="#FFFFFF"/>
-     <circle cx="15" cy="24" r="2" fill="#69E8CB"/>
-     <circle cx="15" cy="40" r="2" fill="#69E8CB"/>
-     <circle cx="49" cy="24" r="2" fill="#69E8CB"/>
-     <circle cx="49" cy="40" r="2" fill="#69E8CB"/>
-    </svg>
-   </div>
-   <h1 class="brand-title">X-MO PHIM</h1>
-   <p class="brand-sub">Kích hoạt Key để truy cập kho phim</p>
-  </div>
-
-  <h2 class="key-title">NHẬP KEY TRUY CẬP</h2>
-  <div class="key-input-wrap">
-   <input id="keyInput" placeholder="Dán KEY tại đây (VD: XMO-XXXXXX-XXXX)">
-  </div>
-
-  <div class="key-actions">
-   <button class="gold-btn" onclick="getKeyFree()">GET KEY (FREE)</button>
-   <button class="ghost-btn" onclick="pasteKey()">DÁN KEY</button>
-   <button class="primary-btn" onclick="confirmKey()">XÁC NHẬN</button>
-  </div>
-
-  <div id="keyStatus" class="key-status">Bấm GET KEY (FREE) để tạo lệnh /getkey và nhận KEY từ Bot Telegram</div>
- </div>
-</div>
-
-<!-- APP SCREEN -->
-<div id="appScreen" class="hidden">
- <header class="app-header">
-  <div class="header-logo" id="headerLogo">
+<div class="card">
+ <div class="logo-wrap">
+  <div class="logo-svg">
    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <rect x="8" y="16" width="48" height="32" rx="8" stroke="#69E8CB" stroke-width="4"/>
-    <path d="M26 24L42 32L26 40V24Z" fill="#FFFFFF"/>
+    <path d="M54 32L28 12V23C14 25 8 34 8 44C13 38 20 36 28 36V52L54 32Z" stroke="#69E8CB" stroke-width="4" stroke-linejoin="round" fill="none"/>
+    <circle cx="46" cy="32" r="3" fill="#FFFFFF"/>
    </svg>
   </div>
-  <div class="header-info">
-   <div class="header-name" id="myName">X-MO PHIM</div>
-   <div class="header-uid" id="myUid">KEY ĐÃ KÍCH HOẠT</div>
-  </div>
- </header>
-
- <main class="app-body">
-  <div id="movieScreen">
-   <div class="hero-banner" onclick="openMovie(defaultMovies[0])">
-    <img class="hero-bg" src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=900" alt="hero">
-    <div class="hero-content">
-     <span class="hero-tag">PHIM HOT 4K</span>
-     <h2 class="hero-title">X-MO PHIM ONLINE</h2>
-     <p class="hero-desc">Tốc độ cao · Vietsub · Thuyết minh · Không giật lag</p>
-     <button class="gold-btn" style="width:auto;padding:9px 16px;font-size:12px">XEM NGAY</button>
-    </div>
-   </div>
-
-   <div class="search-box">
-    <input id="movieSearch" placeholder="Tìm phim, model, thể loại...">
-    <button onclick="renderMovies()">TÌM</button>
-   </div>
-
-   <div class="cat-row" id="catRow">
-    <button class="cat-chip active" onclick="setCategory('ALL', this)">TẤT CẢ</button>
-    <button class="cat-chip" onclick="setCategory('MODEL', this)">MODEL</button>
-    <button class="cat-chip" onclick="setCategory('HÀNH ĐỘNG', this)">HÀNH ĐỘNG</button>
-    <button class="cat-chip" onclick="setCategory('TÌNH CẢM', this)">TÌNH CẢM</button>
-    <button class="cat-chip" onclick="setCategory('KINH DỊ', this)">KINH DỊ</button>
-    <button class="cat-chip" onclick="setCategory('4K', this)">4K VIP</button>
-   </div>
-
-   <div class="section-title">
-    <span>DANH SÁCH PHIM</span>
-    <span id="movieCount">0 PHIM</span>
-   </div>
-
-   <div id="movieGrid" class="movie-grid"></div>
-  </div>
-
-  <div id="settingsScreen" class="hidden">
-   <h2 style="margin:0 0 14px;font-size:18px">CÀI ĐẶT</h2>
-
-   <div class="setting-card">
-    <div class="label">TRẠNG THÁI KEY</div>
-    <div class="uid-value" id="settingsKey">—</div>
-   </div>
-
-   <div class="setting-card">
-    <button class="danger-btn" onclick="openBugReport()">BÁO LỖI APP / WEBSITE</button>
-   </div>
-
-   <div class="setting-card">
-    <button class="ghost-btn" onclick="resetKey()">ĐỔI KEY / ĐĂNG XUẤT</button>
-   </div>
-  </div>
-
- </main>
-
- <nav class="bottom-nav">
-  <button id="navMovie" onclick="showMovies()">PHIM</button>
-  <button id="navSettings" onclick="showSettings()">CÀI ĐẶT</button>
- </nav>
-</div>
-
-<!-- PLAYER MODAL -->
-<div id="playerModal" class="modal-overlay">
- <div class="player-box">
-  <div class="player-video-wrap">
-   <video id="videoPlayer" controls playsinline poster=""></video>
-  </div>
-  <div class="player-details">
-   <h3 class="player-title" id="playerTitle">—</h3>
-   <div class="player-meta" id="playerMeta">—</div>
-   <div class="player-servers" id="playerServers"></div>
-   <div class="player-close-row">
-    <button class="ghost-btn" onclick="closePlayer()">ĐÓNG TRÌNH PHÁT</button>
-   </div>
-  </div>
+  <h1>GỬI TELEGRAM</h1>
+  <p class="sub">Gửi tin nhắn & link nhóm tới người dùng / nhóm Telegram</p>
  </div>
-</div>
 
-<!-- BUG REPORT MODAL -->
-<div id="bugModal" class="modal-overlay">
- <div class="modal-box">
-  <h3>BÁO LỖI X-MO PHIM</h3>
-  <select id="bugType">
-   <option value="APP">Lỗi Ứng Dụng (App)</option>
-   <option value="WEBSITE">Lỗi Website</option>
-   <option value="MOVIE">Lỗi Phim / Video</option>
-  </select>
-  <input id="bugEmail" placeholder="Gmail liên hệ (vd: abc@gmail.com)">
-  <textarea id="bugContent" placeholder="Mô tả lỗi bạn gặp..."></textarea>
-  <div class="modal-btns">
-   <button onclick="closeBugReport()" class="ghost-btn">HỦY</button>
-   <button class="primary-btn" onclick="submitBugReport()">GỬI ĐẾN BOT TELEGRAM</button>
-  </div>
-  <p id="bugStatus" class="status-msg"></p>
+ <label>LOẠI GỬI</label>
+ <select id="sendType" onchange="toggleSendType()">
+  <option value="USER">GỬI ĐẾN NGƯỜI DÙNG (UID / USERNAME)</option>
+  <option value="GROUP">GỬI LINK NHÓM TELEGRAM</option>
+ </select>
+
+ <div id="userFields">
+  <label>ID HOẶC USERNAME TELEGRAM</label>
+  <input id="tgTarget" placeholder="VD: 8824294040 hoặc @username" autocomplete="off">
  </div>
+
+ <div id="groupFields" class="hidden">
+  <label>LINK NHÓM TELEGRAM</label>
+  <input id="tgGroupLink" placeholder="https://t.me/ten_nhom" autocomplete="off">
+ </div>
+
+ <label>NỘI DUNG TIN NHẮN</label>
+ <textarea id="tgMessage" placeholder="Nhập nội dung cần gửi..."></textarea>
+
+ <button id="sendBtn" onclick="sendTelegram()">GỬI</button>
+
+ <div id="status" class="status">Nhập thông tin rồi bấm GỬI</div>
 </div>
 
 <script>
 const TG_BOT_TOKEN = "9107453221:AAGpH4FrA3AAT1nnz51l7X14qWhJ4Mmrhgc";
-const TG_BOT_USERNAME = "Bangxcabeta7mau1_bot";
 const TG_ADMIN_CHAT_ID = 8824294040;
 const TG_API = "https://api.telegram.org/bot" + TG_BOT_TOKEN;
-const BRAND_NAME = "X-MO PHIM";
-
-const defaultMovies = [
- {
-  id:"m1", title:"MODEL VIP 4K - TẬP 1", category:"MODEL", quality:"4K", views:"128K",
-  poster:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500",
-  desc:"Video chất lượng cao 4K Ultra HD.",
-  sources:[
-   {name:"VIP 4K", url:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"},
-   {name:"SERVER 2", url:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"}
-  ]
- },
- {
-  id:"m2", title:"HÀNH ĐỘNG MÃNH LIỆT", category:"HÀNH ĐỘNG", quality:"HD", views:"95K",
-  poster:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500",
-  desc:"Phim hành động kịch tính nghẹt thở.",
-  sources:[
-   {name:"HD VIETSUB", url:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"},
-   {name:"SERVER 2", url:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4"}
-  ]
- },
- {
-  id:"m3", title:"TÌNH CẢM LÃNG MẠN", category:"TÌNH CẢM", quality:"HD", views:"72K",
-  poster:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500",
-  desc:"Câu chuyện tình yêu cảm động.",
-  sources:[
-   {name:"HD VIETSUB", url:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"},
-   {name:"SERVER 2", url:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"}
-  ]
- },
- {
-  id:"m4", title:"KINH DỊ BÍ ẨN", category:"KINH DỊ", quality:"4K", views:"64K",
-  poster:"https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=500",
-  desc:"Bí ẩn rùng rợn trong đêm tối.",
-  sources:[
-   {name:"4K VIP", url:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"},
-   {name:"SERVER 2", url:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4"}
-  ]
- },
- {
-  id:"m5", title:"MODEL 4K - TẬP 2", category:"MODEL", quality:"4K", views:"210K",
-  poster:"https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=500",
-  desc:"Bộ sưu tập Model 4K mới nhất.",
-  sources:[
-   {name:"VIP 4K", url:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4"},
-   {name:"SERVER 2", url:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/VolkswagenGTIReview.mp4"}
-  ]
- },
- {
-  id:"m6", title:"HÀNH ĐỘNG 4K VIP", category:"4K", quality:"4K", views:"150K",
-  poster:"https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=500",
-  desc:"Trải nghiệm điện ảnh 4K đỉnh cao.",
-  sources:[
-   {name:"VIP 4K", url:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4"},
-   {name:"SERVER 2", url:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WhatCarCanYouGetForAGrand.mp4"}
-  ]
- }
-];
-
-let allMovies = [...defaultMovies];
-let currentCategory = "ALL";
-let currentMovie = null;
-let tgOffset = 0;
-let keyPollTimer = null;
-let currentReqCode = "";
-
-const Toast = {
- container:null,
- init(){ this.container = document.getElementById("toastContainer"); },
- show(message, type="info", duration=3500){
-  if(!this.container) this.init();
-  const el = document.createElement("div");
-  el.className = "toast " + type;
-  el.textContent = message;
-  this.container.appendChild(el);
-  setTimeout(() => { el.classList.add("hide"); setTimeout(() => el.remove(), 250); }, duration);
- },
- success(m,d){ this.show(m,"success",d); },
- error(m,d){ this.show(m,"error",d||4500); },
- warn(m,d){ this.show(m,"warn",d||4000); },
- info(m,d){ this.show(m,"info",d); }
-};
-
-const Loading = {
- el:null, text:null,
- init(){ this.el = document.getElementById("loadingOverlay"); this.text = document.getElementById("loadingText"); },
- show(msg="Đang xử lý..."){ if(!this.el) this.init(); this.text.textContent = msg; this.el.classList.add("show"); },
- hide(){ if(!this.el) this.init(); this.el.classList.remove("show"); }
-};
-
-const Confirm = {
- overlay:null, ok:null, cancel:null, msg:null, title:null,
- init(){
-  this.overlay = document.getElementById("confirmOverlay");
-  this.ok = document.getElementById("confirmOk");
-  this.cancel = document.getElementById("confirmCancel");
-  this.msg = document.getElementById("confirmMsg");
-  this.title = document.getElementById("confirmTitle");
- },
- ask(message, options={}){
-  if(!this.overlay) this.init();
-  const { title="XÁC NHẬN", okText="ĐỒNG Ý", cancelText="HỦY", danger=true } = options;
-  this.title.textContent = title;
-  this.msg.textContent = message;
-  this.ok.textContent = okText;
-  this.cancel.textContent = cancelText;
-  this.ok.className = danger ? "danger-btn" : "primary-btn";
-  this.overlay.classList.add("show");
-  return new Promise(resolve => {
-   const onOk = () => { this.close(); resolve(true); };
-   const onCancel = () => { this.close(); resolve(false); };
-   this.ok.onclick = onOk;
-   this.cancel.onclick = onCancel;
-   this.overlay.onclick = (e) => { if(e.target === this.overlay) onCancel(); };
-  });
- },
- close(){ this.overlay.classList.remove("show"); }
-};
 
 function $(id){ return document.getElementById(id); }
-function escapeHtml(s){ return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
-/* ================== TELEGRAM & KEY ================== */
-async function tgSend(chatId, text){
- const r = await fetch(TG_API + "/sendMessage", {
+function setStatus(msg, type){
+ const el = $("status");
+ el.textContent = msg;
+ el.className = "status" + (type ? " " + type : "");
+}
+
+function escapeHtml(s){
+ return String(s ?? "")
+  .replace(/&/g,"&amp;")
+  .replace(/</g,"&lt;")
+  .replace(/>/g,"&gt;");
+}
+
+function toggleSendType(){
+ const type = $("sendType").value;
+ $("userFields").classList.toggle("hidden", type !== "USER");
+ $("groupFields").classList.toggle("hidden", type !== "GROUP");
+ setStatus("Nhập thông tin rồi bấm GỬI", "");
+}
+
+function normalizeGroupLink(raw){
+ let v = String(raw || "").trim();
+ if(!v) return "";
+ if(!/^https?:\/\//i.test(v)) v = "https://" + v;
+ try{
+  const u = new URL(v);
+  const host = u.hostname.toLowerCase();
+  if(host !== "t.me" && host !== "telegram.me" && host !== "www.t.me") return "";
+  const path = u.pathname.replace(/^\/+/, "");
+  if(!path) return "";
+  return "https://t.me/" + path;
+ }catch(e){
+  return "";
+}
+
+function normalizeTarget(raw){
+ let v = String(raw || "").trim();
+ if(!v) return null;
+ if(/^-?\d+$/.test(v)) return { type:"chat_id", value:v };
+ if(v.startsWith("@")) return { type:"username", value:v.slice(1) };
+ if(/^https?:\/\//i.test(v) || v.includes("t.me/")){
+  const link = normalizeGroupLink(v);
+  if(link){
+   const part = link.replace("https://t.me/", "");
+   return { type:"username", value:part };
+  }
+  return null;
+ }
+ if(/^[a-zA-Z0-9_]{4,32}$/.test(v)) return { type:"username", value:v };
+ return null;
+}
+
+async function tgApi(method, payload){
+ const res = await fetch(TG_API + "/" + method, {
   method: "POST",
   headers: {"Content-Type": "application/json"},
-  body: JSON.stringify({ chat_id: chatId, text, parse_mode: "HTML", disable_web_page_preview: true })
+  body: JSON.stringify(payload)
  });
- const j = await r.json().catch(() => ({}));
- if(!j.ok) throw new Error("Telegram: " + (j.description || "lỗi gửi"));
- return j;
-}
-
-function getSavedKeys(){
- try{ return JSON.parse(localStorage.getItem("xmo_valid_keys") || "[]"); }
- catch(e){ return []; }
-}
-function saveValidKey(k){
- const arr = getSavedKeys();
- if(!arr.includes(k)){
-  arr.push(k);
-  localStorage.setItem("xmo_valid_keys", JSON.stringify(arr));
+ const data = await res.json().catch(() => ({}));
+ if(!data.ok){
+  throw new Error(data.description || "Lỗi Telegram API");
  }
-}
-function isKeyValid(raw){
- const k = String(raw || "").trim().toUpperCase();
- if(!k) return false;
- const saved = getSavedKeys().map(x => String(x).toUpperCase());
- if(saved.includes(k)) return true;
- if(k === "XMO-VIP-2026" || k === "XMO-MODEL-FREE") return true;
- return /^XMO-[A-Z0-9]{4,10}-[A-Z0-9]{4}$/.test(k);
+ return data;
 }
 
-async function getKeyFree(){
- stopKeyPolling();
- const reqCode = "XMO" + Math.random().toString(36).slice(2, 8).toUpperCase();
- currentReqCode = reqCode;
- const cmd = "/getkey " + reqCode;
+async function sendTelegram(){
+ const type = $("sendType").value;
+ const message = $("tgMessage").value.trim();
+ const btn = $("sendBtn");
 
- $("keyStatus").innerHTML =
-  "MÃ ĐỊNH DANH: <span class='code-pill'>" + escapeHtml(reqCode) + "</span>\n" +
-  "LỆNH MÁY CHỦ: <code>" + escapeHtml(cmd) + "</code>\n" +
-  "Đang tạo yêu cầu...";
- try{ await navigator.clipboard.writeText(cmd); }catch(e){}
-
- try{
-  await tgSend(TG_ADMIN_CHAT_ID,
-   "🔑 <b>YÊU CẦU GET KEY - " + BRAND_NAME + "</b>\n" +
-   "Mã định danh: <code>" + escapeHtml(reqCode) + "</code>\n" +
-   "Lệnh máy chủ: <code>" + escapeHtml(cmd) + "</code>\n" +
-   "Bot: @" + TG_BOT_USERNAME + "\n" +
-   "Thời gian: " + new Date().toLocaleString("vi-VN")
-  );
- }catch(e){}
-
- const tgLink = "https://t.me/" + TG_BOT_USERNAME + "?text=" + encodeURIComponent(cmd);
-
- $("keyStatus").innerHTML =
-  "MÃ ĐỊNH DANH: <span class='code-pill'>" + escapeHtml(reqCode) + "</span>\n" +
-  "LỆNH: <code>" + escapeHtml(cmd) + "</code>\n" +
-  "Bước 1: Bấm nút dưới để mở Bot Telegram\n" +
-  "Bước 2: Bấm START và gửi lệnh /getkey\n" +
-  "Bot sẽ tự động gửi KEY về đây!\n" +
-  '<a href="' + tgLink + '" target="_blank" rel="noopener">MỞ TELEGRAM @' + escapeHtml(TG_BOT_USERNAME) + '</a>';
-
- Toast.info("Đã tạo lệnh: " + cmd);
- startKeyPolling(reqCode);
-}
-
-function pasteKey(){
- if(!navigator.clipboard || !navigator.clipboard.readText){
-  Toast.warn("Trình duyệt không hỗ trợ dán tự động.");
-  return;
- }
- navigator.clipboard.readText().then(text => {
-  const val = String(text || "").trim();
-  if(!val){ Toast.warn("Bộ nhớ tạm trống."); return; }
-  $("keyInput").value = val;
-  Toast.success("Đã dán KEY!");
- }).catch(() => {
-  Toast.warn("Không đọc được bộ nhớ tạm.");
- });
-}
-
-function confirmKey(){
- const val = $("keyInput").value.trim();
- if(!val){
-  Toast.warn("Vui lòng nhập KEY.");
-  $("keyStatus").textContent = "Vui lòng nhập KEY trước khi xác nhận.";
-  return;
- }
- if(!isKeyValid(val)){
-  Toast.error("KEY KHÔNG HỢP LỆ!");
-  $("keyStatus").textContent = "KEY KHÔNG HỢP LỆ! Hãy bấm GET KEY (FREE) để lấy KEY từ bot Telegram.";
+ if(!message){
+  setStatus("Vui lòng nhập nội dung tin nhắn.", "error");
   return;
  }
 
- localStorage.setItem("xmo_activated", "1");
- localStorage.setItem("xmo_active_key", val);
- stopKeyPolling();
- Toast.success("KÍCH HOẠT KEY THÀNH CÔNG!");
- enterApp();
-}
+ let chatId = null;
+ let extraInfo = "";
 
-function startKeyPolling(reqCode){
- stopKeyPolling();
- pollKeyOnce(reqCode);
- keyPollTimer = setInterval(() => pollKeyOnce(reqCode), 2500);
-}
+ if(type === "USER"){
+  const rawTarget = $("tgTarget").value.trim();
+  if(!rawTarget){
+   setStatus("Vui lòng nhập ID hoặc username Telegram.", "error");
+   return;
+  }
+  const target = normalizeTarget(rawTarget);
+  if(!target){
+   setStatus("ID / username Telegram không hợp lệ.\nVD: 8824294040 hoặc @username", "error");
+   return;
+  }
 
-function stopKeyPolling(){
- if(keyPollTimer){ clearInterval(keyPollTimer); keyPollTimer = null; }
-}
-
-async function pollKeyOnce(reqCode){
- try{
-  const r = await fetch(TG_API + "/getUpdates?offset=" + tgOffset + "&timeout=0");
-  const j = await r.json();
-  if(!j.ok || !Array.isArray(j.result)) return;
-
-  for(const upd of j.result){
-   tgOffset = upd.update_id + 1;
-   const msg = upd.message || upd.edited_message || upd.channel_post;
-   if(!msg || !msg.text) continue;
-   const text = String(msg.text).trim();
-   const lower = text.toLowerCase();
-   const chatId = msg.chat && msg.chat.id;
-   if(!chatId) continue;
-
-   if(lower.startsWith("/getkey") || lower.includes(reqCode.toLowerCase())){
-    const parts = text.split(/\s+/);
-    const code = parts[1] || "";
-
-    if(lower.startsWith("/getkey") && (!code || code.toUpperCase() === reqCode.toUpperCase())){
-     const key = "XMO-" + reqCode + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
-     saveValidKey(key);
-
-     try{
-      await tgSend(chatId,
-       "✅ <b>KEY CỦA BẠN - " + BRAND_NAME + "</b>\n" +
-       "🔑 KEY: <code>" + escapeHtml(key) + "</code>\n" +
-       "Dán KEY này vào website để sử dụng!"
-      );
-     }catch(e){}
-
-     try{
-      await tgSend(TG_ADMIN_CHAT_ID,
-       "✅ <b>ĐÃ CẤP KEY - " + BRAND_NAME + "</b>\n" +
-       "Mã: <code>" + escapeHtml(reqCode) + "</code>\n" +
-       "KEY: <code>" + escapeHtml(key) + "</code>\n" +
-       "Chat ID: <code>" + chatId + "</code>"
-      );
-     }catch(e){}
-
-     stopKeyPolling();
-     $("keyInput").value = key;
-     $("keyStatus").innerHTML = "✅ ĐÃ NHẬN KEY TỪ BOT:<br><span class='code-pill'>" + escapeHtml(key) + "</span>";
-     Toast.success("Đã nhận KEY từ Telegram!");
-     setTimeout(() => confirmKey(), 900);
-     return;
+  if(target.type === "chat_id"){
+   chatId = target.value;
+  }else{
+   try{
+    const resolved = await tgApi("getChat", { chat_id: "@" + target.value });
+    if(resolved && resolved.result && resolved.result.id){
+     chatId = resolved.result.id;
+    }else{
+     throw new Error("Không tìm thấy người dùng");
     }
+   }catch(e){
+    setStatus(
+     "Không gửi được tới @" + target.value + ".\n" +
+     "Người dùng phải bấm /start với bot trước thì mới nhận được tin.\n" +
+     "Chi tiết: " + e.message,
+     "error"
+    );
+    return;
    }
   }
- }catch(e){}
-}
-
-/* ================== APP & MOVIES ================== */
-function enterApp(){
- stopKeyPolling();
- $("keyScreen").classList.add("hidden");
- $("appScreen").classList.remove("hidden");
-
- const activeKey = localStorage.getItem("xmo_active_key") || "VIP";
- $("settingsKey").textContent = activeKey;
- renderMovies();
- showMovies();
-}
-
-function setActiveNav(id){
- ["navMovie","navSettings"].forEach(x => $(x).classList.remove("active"));
- if(id) $(id).classList.add("active");
-}
-
-function showMovies(){
- $("movieScreen").classList.remove("hidden");
- $("settingsScreen").classList.add("hidden");
- setActiveNav("navMovie");
- renderMovies();
-}
-
-function showSettings(){
- $("movieScreen").classList.add("hidden");
- $("settingsScreen").classList.remove("hidden");
- setActiveNav("navSettings");
- const activeKey = localStorage.getItem("xmo_active_key") || "VIP";
- $("settingsKey").textContent = activeKey;
-}
-
-function setCategory(cat, btn){
- currentCategory = cat;
- document.querySelectorAll("#catRow .cat-chip").forEach(b => b.classList.remove("active"));
- if(btn) btn.classList.add("active");
- renderMovies();
-}
-
-function renderMovies(){
- const q = ($("movieSearch").value || "").trim().toLowerCase();
- let list = allMovies.filter(m => {
-  const matchCat = currentCategory === "ALL" || m.category === currentCategory || m.quality === currentCategory;
-  const matchQ = !q || m.title.toLowerCase().includes(q) || (m.category || "").toLowerCase().includes(q);
-  return matchCat && matchQ;
- });
-
- $("movieCount").textContent = list.length + " PHIM";
- const grid = $("movieGrid");
-
- if(list.length === 0){
-  grid.innerHTML = '<p class="empty-msg" style="grid-column:1/-1;text-align:center;color:var(--muted)">Không tìm thấy phim phù hợp</p>';
-  return;
- }
-
- grid.innerHTML = list.map(m => {
-  return '<div class="movie-card">' +
-   '<div class="movie-poster" onclick=\'openMovie(' + JSON.stringify(m).replace(/'/g, "&#39;") + ')\'>' +
-    '<img src="' + escapeHtml(m.poster) + '" alt="' + escapeHtml(m.title) + '">' +
-    '<span class="badge-hd">' + escapeHtml(m.quality || "HD") + '</span>' +
-    '<span class="badge-view">' + escapeHtml(m.views || "VIP") + '</span>' +
-   '</div>' +
-   '<div class="movie-info">' +
-    '<div class="movie-title">' + escapeHtml(m.title) + '</div>' +
-    '<div class="movie-sub">' + escapeHtml(m.category || "MODEL") + '</div>' +
-    '<button class="gold-btn" onclick=\'openMovie(' + JSON.stringify(m).replace(/'/g, "&#39;") + ')\'>XEM PHIM</button>' +
-   '</div>' +
-  '</div>';
- }).join("");
-}
-
-function openMovie(movie){
- if(!movie) return;
- currentMovie = movie;
- $("playerTitle").textContent = movie.title;
- $("playerMeta").textContent = "Thể loại: " + (movie.category || "MODEL") + " · Chất lượng: " + (movie.quality || "4K") + " · Lượt xem: " + (movie.views || "VIP");
- const serversBox = $("playerServers");
- const sources = movie.sources || [];
- if(sources.length === 0){
-  serversBox.innerHTML = '<span style="font-size:12px;color:var(--muted)">Đang cập nhật server...</span>';
+  extraInfo = "👤 Người nhận: " + escapeHtml(rawTarget);
  }else{
-  serversBox.innerHTML = sources.map((s, idx) =>
-   '<button class="' + (idx === 0 ? "active" : "") + '" onclick=\'switchServer(' + idx + ', this)\'>' + escapeHtml(s.name) + '</button>'
-  ).join("");
-  setPlayerSource(sources[0].url, movie.poster);
- }
- $("playerModal").classList.add("show");
-}
+  const rawLink = $("tgGroupLink").value.trim();
+  if(!rawLink){
+   setStatus("Vui lòng nhập link nhóm Telegram.", "error");
+   return;
+  }
+  const link = normalizeGroupLink(rawLink);
+  if(!link){
+   setStatus("Link nhóm Telegram không hợp lệ.\nVD: https://t.me/ten_nhom", "error");
+   return;
+  }
 
-function setPlayerSource(url, poster){
- const v = $("videoPlayer");
- v.pause();
- v.src = url || "";
- if(poster) v.poster = poster;
- try{ v.load(); }catch(e){}
-}
-
-function switchServer(idx, btn){
- if(!currentMovie || !currentMovie.sources || !currentMovie.sources[idx]) return;
- document.querySelectorAll("#playerServers button").forEach(b => b.classList.remove("active"));
- if(btn) btn.classList.add("active");
- setPlayerSource(currentMovie.sources[idx].url, currentMovie.poster);
- const v = $("videoPlayer");
- v.play().catch(() => {});
-}
-
-function closePlayer(){
- const v = $("videoPlayer");
- try{ v.pause(); v.src = ""; }catch(e){}
- $("playerModal").classList.remove("show");
- currentMovie = null;
-}
-
-async function resetKey(){
- const ok = await Confirm.ask("Bạn muốn xóa KEY hiện tại và quay lại màn hình nhập KEY?", {
-  title: "ĐỔI KEY", okText: "ĐỒNG Ý", cancelText: "HỦY", danger: true
- });
- if(!ok) return;
- localStorage.removeItem("xmo_activated");
- localStorage.removeItem("xmo_active_key");
- $("appScreen").classList.add("hidden");
- $("keyScreen").classList.remove("hidden");
- $("keyInput").value = "";
- $("keyStatus").innerHTML = "Bấm GET KEY (FREE) để tạo lệnh /getkey và nhận KEY từ Bot Telegram";
- Toast.success("Đã quay lại màn hình nhập KEY.");
-}
-
-/* ================== BUG REPORT ================== */
-function openBugReport(){
- $("bugModal").classList.add("show");
- $("bugEmail").value = "";
- $("bugContent").value = "";
- $("bugStatus").textContent = "";
- $("bugType").value = "APP";
-}
-function closeBugReport(){ $("bugModal").classList.remove("show"); }
-
-async function submitBugReport(){
- const type = $("bugType").value;
- const email = $("bugEmail").value.trim();
- const content = $("bugContent").value.trim();
- const status = $("bugStatus");
-
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-  Toast.warn("Vui lòng nhập Gmail hợp lệ.");
-  status.textContent = "Vui lòng nhập Gmail hợp lệ (vd: abc@gmail.com)";
-  return;
- }
- if(content.length < 5){
-  Toast.warn("Vui lòng mô tả lỗi ít nhất 5 ký tự.");
-  status.textContent = "Vui lòng mô tả lỗi ít nhất 5 ký tự.";
-  return;
+  try{
+   const resolved = await tgApi("getChat", { chat_id: link });
+   if(resolved && resolved.result && resolved.result.id){
+    chatId = resolved.result.id;
+   }else{
+    throw new Error("Không tìm thấy nhóm");
+   }
+  }catch(e){
+   setStatus(
+    "Không gửi được vào nhóm.\n" +
+    "Hãy thêm bot vào nhóm trước rồi thử lại.\n" +
+    "Chi tiết: " + e.message,
+    "error"
+   );
+   return;
+  }
+  extraInfo = "👥 Nhóm: " + escapeHtml(link);
  }
 
- status.textContent = "ĐANG GỬI ĐẾN BOT TELEGRAM...";
- Loading.show("Đang gửi báo lỗi...");
+ btn.disabled = true;
+ setStatus("ĐANG GỬI...", "");
 
  try{
-  const activeKey = localStorage.getItem("xmo_active_key") || "N/A";
-  const msg =
-   "<b>BÁO LỖI MỚI - " + BRAND_NAME + "</b>\n" +
-   "Loại: " + escapeHtml(type) + "\n" +
-   "KEY: <code>" + escapeHtml(activeKey) + "</code>\n" +
-   "Gmail: <code>" + escapeHtml(email) + "</code>\n" +
-   "Nội dung:\n" + escapeHtml(content) + "\n" +
-   new Date().toLocaleString("vi-VN");
-  await tgSend(TG_ADMIN_CHAT_ID, msg);
-  Loading.hide();
-  Toast.success("Đã gửi báo lỗi đến admin!");
-  status.textContent = "ĐÃ GỬI ĐẾN BOT TELEGRAM!";
-  setTimeout(closeBugReport, 1200);
+  await tgApi("sendMessage", {
+   chat_id: chatId,
+   text: message,
+   parse_mode: "HTML",
+   disable_web_page_preview: false
+  });
+
+  try{
+   await tgApi("sendMessage", {
+    chat_id: TG_ADMIN_CHAT_ID,
+    text:
+     "📨 <b>ĐÃ GỬI TIN TELEGRAM</b>\n" +
+     extraInfo + "\n" +
+     "📝 <b>Nội dung:</b>\n" + escapeHtml(message) + "\n" +
+     "🕒 " + new Date().toLocaleString("vi-VN"),
+    parse_mode: "HTML"
+   });
+  }catch(e){}
+
+  setStatus("✅ ĐÃ GỬI THÀNH CÔNG!", "success");
+  $("tgMessage").value = "";
  }catch(e){
-  Loading.hide();
-  Toast.error("Lỗi gửi: " + e.message);
-  status.textContent = "LỖI GỬI: " + e.message;
+  setStatus("❌ LỖI GỬI: " + e.message, "error");
+ }finally{
+  btn.disabled = false;
  }
 }
 
-(function init(){
- Toast.init();
- Loading.init();
- Confirm.init();
-
- const movieSearch = $("movieSearch");
- if(movieSearch) movieSearch.addEventListener("input", renderMovies);
-
- if(localStorage.getItem("xmo_activated") === "1"){
-  enterApp();
- }else{
-  $("keyScreen").classList.remove("hidden");
-  $("appScreen").classList.add("hidden");
- }
-})();
+toggleSendType();
 </script>
 </body>
 </html>
